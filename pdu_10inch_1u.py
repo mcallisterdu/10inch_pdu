@@ -1,35 +1,34 @@
 """
-10-Inch 1U Rack Low-Voltage DC Power Distribution Unit (PDU) Cage & Faceplate (v2 Dry-Fit Layout)
+10-Inch 1U Rack Low-Voltage DC Power Distribution Unit (PDU) Cage & Faceplate (v4 Dual OONO D-1384 Layout)
 Designed in build123d for Bambu Lab X1C (PETG, support-free flat bed orientation)
 
 Coordinate System:
   X: Width  (-127.0 mm Left to +127.0 mm Right; 254.0 mm = 10" standard)
-  Y: Depth  (0.0 mm Front Faceplate to +140.0 mm Rear Bulkhead)
+  Y: Depth  (0.0 mm Front Faceplate to +170.0 mm Rear Bulkhead)
   Z: Height (0.0 mm Tray Floor Bottom to +44.45 mm 1U Top)
 
-Supported Internal Hardware (v2 Layout from Dry-Fit):
-  1. Front-Left AC Inlet (IEC C14 + Fuse + Switch, 10A 250V):
-     - Cutout: 47.2 mm x 27.5 mm at X = -70.0 mm
-     - Mounting: 2x M3 heat-set holes at 56.0 mm horizontal center-to-center
-  2. Middle-Left 12V-to-5V Buck Converter (TOBSUN EA50-5V):
-     - Body: 52.9 mm (along X) x 50.25 mm (along Y) x 20.0 mm (H)
-     - Oriented with back edge along left wall (X = -103.5 mm) and 4 screw terminals facing RIGHT (+X)
-     - Mounting: 2x 3.5 mm ear holes at 56.5 mm Y-pitch, 19.0 mm from left edge (X = -84.5 mm)
-  3. Front-Center Shelly EM Mini Gen4 Smart Energy Meter (1-Ch 16A):
-     - Dimensions: 33.1 mm (W along X) x 28.1 mm (L along Y) x 16.15 mm (H)
-     - Oriented with 4 screw terminals facing FRONT (-Y)
-     - Mounting: Recessed 1.0 mm floor relief + 4.0 mm proud press-fit retaining cradle (5.0 mm total wall grip)
-       with open front wire cutaway and flat floor for optional VHB tape.
-  4. Front/Middle-Right 12V Lighting Power Supply (NOVBO ECV-036P-012-31, 36W Non-Dimmable):
-     - Base footprint: 89.3 mm (L along X) x 48.1 mm (W along Y; 47.5 mm nominal, 46.9 mm top) x 27.5 mm (H)
-     - Bolt holes: 2x diagonal corner ovular slots (5.0 x 4.0 mm) at Front-Left (-X, -Y) and Rear-Right (+X, +Y),
-       centered 5.0 mm from width edges and 5.25 mm from length edges
-  5. Rear-Left & Rear-Right 4-Position Red Terminal Bus Bars (5V+ Rail & 12V+ Rail):
-     - Overall: 65.0 mm (L) x 13.0 mm (ear W) x 36.5 mm (H)
-     - Mounting: 2x M4 slots at 55.0 mm center-to-center pitch (mounted via M3 heat-set inserts + alignment stops)
-  6. Center-Rear Staggered 8-Position Green Terminal Ground Bus Bar (Shared 12V/5V Negative Rail):
-     - Overall: 97.0 mm (L) x 13.0 mm (ear W) x 36.5 mm (H)
-     - Mounting: 2x M4 slots at 83.0 mm center-to-center pitch (mounted via M3 heat-set inserts + alignment stops)
+Supported Internal Hardware (v4 12V/5V DC-Only Architecture — Zero 120V AC):
+  1. Front-Left 12V DC Input (XT60-M4 Square Panel Mount, 38x38 mm flange):
+     - Placeholder circular rear barrel cutout (25.0 mm dia) + 4x M3 heat-set insert holes (29.0 mm square pitch)
+     - Verify barrel diameter and corner hole pitch with calipers before final print
+  2. Front-Center-Left 12V DC Master Power Switch (KCD1-5 20mm Round Snap-In Rocker):
+     - Cutout: 20.3 mm bore + left (-X) anti-rotation keyway notch (2.5 mm wide, 10.9 mm radial reach for 2.1 mm tab; hidden under 23.0 mm bezel, orients 'I' ON at top / 'O' OFF at bottom)
+     - Rear Snap-Clip Relief: 45-deg self-supporting conical counterbore (24.0 mm dia at Y = 2.2 mm -> 27.6 mm at Y = 4.0 mm) thinning faceplate locally to 2.2 mm so KCD1-5 spring clips latch positively
+  3. Left 12V Fuse Block (OONO / CZH-LABS D-1384 VER: 1.0 — 6-Position ATC/ATO Blade Fuse Module):
+     - Footprint: 47.8 mm (W along X) x 93.5 mm (body L along Y; 99.5 mm M3 slot pitch; 105.2 mm overall tab L) x 37.5 mm (H with fuses)
+     - Oriented vertically along Y: DC INPUT (V+, V+, V-, V-) facing Front (-Y), 6x ATC fuses on Left (-X), 12x output terminals (V1/V-..V6/V-) facing Right (+X)
+     - Tucked close to left tray wall at X = -79.5 mm (X in [-103.4, -55.6], 1.6 mm from left inner wall) and Y = 92.0 mm to maximize wire exit room on its right (+X)
+     - Mounting: 1.0 mm coplanar endcap support pads (Z_top = 4.5 mm -> max height 42.0 mm < 44.45 mm 1U) + 2x M3 heat-set inserts at 99.5 mm Y-pitch + 4-side square alignment stops
+  4. Center-Front 12V-to-5V Buck Converter (TOBSUN EA50-5V):
+     - Body: 50.25 mm (W along X; 56.5 mm ear hole X-pitch) x 52.9 mm (L along Y) x 20.0 mm (H)
+     - Centered at X = -7.5 mm, front terminal face at Y = 36.0 mm (Y in [36.0, 88.9]) with all 4 screw terminals (12V IN+/IN-, 5V OUT-/OUT+) pointing towards the front faceplate (-Y)
+     - Mounting: 2.0 mm proud M3 heat-set insert bosses at X = -35.75 & +20.75 mm, Y = 69.9 mm + front leveling pads + rear alignment backstops
+  5. Right 5V Fuse Block (OONO / CZH-LABS D-1384 VER: 1.0 — 6-Position ATC/ATO Blade Fuse Module):
+     - Parallel and identical vertical orientation to Left Fuse Block: DC INPUT facing Front (-Y), 6x ATC fuses on Left (-X), 12x output terminals (V1/V-..V6/V-) facing Right (+X)
+     - Placed at X = +56.5 mm (X in [+32.6, +80.4]), Y = 92.0 mm, leaving a dedicated 24.6 mm wiring corridor on its right (X in [+80.4, +105.0]) for protruding 5V output leads
+  6. Rear Bulkhead Cable Exit Slots & Strain-Relief Loops (Shifted Right to Align with +X Wire Corridors):
+     - Left 12V Group (3x U-slots): X = -63.5, -46.0, -28.5 mm (shifted +16.5 mm right to align with Fuse Block 1's right-side wire corridor)
+     - Right 5V Group (3x U-slots): X = +60.0, +77.5, +95.0 mm (shifted +15.0 mm right to align with Fuse Block 2's right-side wire corridor)
 """
 
 import re
@@ -56,8 +55,8 @@ MOUNT_SLOT_H = 6.8           # Stadium slot height for M6 screw clearance
 
 # Cage / Tray Envelope
 CAGE_OUTER_W = 216.0         # X in [-108.0, +108.0], clears 222.25 mm rack rails & M6 slots
-CAGE_DEPTH = 140.0           # Total depth from Y = 0 (front face) to Y = 140.0 (rear face)
-WALL_T = 3.0                 # Side & rear wall thickness (inner width = 210.0 mm)
+CAGE_DEPTH = 170.0           # Total depth from Y = 0 (front face) to Y = 170.0 (rear face)
+WALL_T = 3.0                 # Side & rear wall thickness (inner X in [-105.0, +105.0] = 210.0 mm)
 FLOOR_T = 3.5                # Floor thickness (Z in [0.0, 3.5])
 SIDE_WALL_H = 30.0           # Side wall height (Z in [0.0, 30.0])
 REAR_WALL_H = 28.0           # Rear bulkhead height (Z in [0.0, 28.0])
@@ -65,77 +64,61 @@ REAR_WALL_H = 28.0           # Rear bulkhead height (Z in [0.0, 28.0])
 # M3 Heat-Set Threaded Insert Parameters
 M3_INSERT_ID = 4.2           # Bore diameter for standard M3 heat-set insert
 M3_BOSS_OD = 9.5             # Outer diameter of mounting standoff boss
-STD_BOSS_H = 2.0             # Standoff height above floor for PSU & Buck (Z_top = 5.5 mm)
-BUSBAR_BOSS_H = 1.0          # Low-profile standoff for 36.5 mm tall bus bars (Z_top = 4.5 + 36.5 = 41.0 < 44.45 mm)
+BUCK_BOSS_H = 2.0            # Standoff height above floor for Buck Converter (Z_top = 5.5 mm)
+FUSE_BOSS_H = 1.0            # Low-profile coplanar plinth for 37.5 mm tall OONO D-1384 blocks (Z_top = 4.5 + 37.5 = 42.0 < 44.45 mm)
 
-# Component 1: 120V AC Power Inlet (Front-Left of Faceplate)
-AC_X = -70.0                 # Center X on faceplate
-AC_Z = FACEPLATE_H / 2.0     # Center Z (22.225 mm)
-AC_CUT_W = 47.2              # 46.7 mm body + 0.5 mm PETG clearance
-AC_CUT_H = 27.5              # 27.0 mm body + 0.5 mm PETG clearance
-AC_CUT_FILLET = 1.0          # Corner radius on rectangular cutout
-AC_MOUNT_PITCH = 56.0        # M3 mounting holes center-to-center (X = -98.0, -42.0)
+# Component 1: 12V DC Input — XT60-M4 Square Panel Mount (38x38 mm flange, Front-Left)
+# NOTE: Verify XT60_CUT_DIA and XT60_MOUNT_PITCH with calipers before final print.
+XT60_X = -70.0               # Center X on faceplate (flange spans X in [-89.0, -51.0])
+XT60_Z = FACEPLATE_H / 2.0   # Center Z (22.225 mm; 38 mm flange spans Z in [3.225, 41.225])
+XT60_CUT_DIA = 25.0          # TODO: Verify rear barrel OD + 0.5 mm clearance
+XT60_MOUNT_PITCH = 29.0      # TODO: Verify 4-corner square hole pitch (center-to-center)
 
-# Component 2: 12V-to-5V Buck Converter (TOBSUN EA50-5V, Middle-Left along Left Wall)
-# Rotated so back edge (opposite terminals) is parallel to left wall at X = -103.5,
-# and 4 screw terminals face RIGHT (+X) at X = -50.6.
-BUCK_L = 52.9                # Extent along X (left back edge to right terminal block edge)
-BUCK_W = 50.25               # Body extent along Y (excluding front/rear mounting ears)
+# Component 2: Front-Panel 12V DC Master Power Switch — KCD1-5 20mm Round Rocker (Front-Center-Left)
+SWITCH_X = -23.0             # Center X on faceplate (16.5 mm bezel-to-flange gap from XT60 at X = -51.0)
+SWITCH_Z = FACEPLATE_H / 2.0 # Center Z (22.225 mm)
+SWITCH_SHAPE = "round"       # "round" (KCD1-5 20 mm snap-in rocker) or "rect" (snap-in rectangular)
+SWITCH_CUT_DIA = 20.3        # 20.0 mm body + 0.3 mm FDM clearance (covered by 23.0 mm front bezel)
+SWITCH_KEY_W = 2.5           # 2.1 mm anti-rotation tab width + 0.4 mm FDM clearance
+SWITCH_KEY_R = 10.9          # Radial reach from center (10.5 mm tab reach + 0.4 mm clearance; < 11.5 mm bezel radius)
+SWITCH_KEY_ANGLE = 180.0     # 180 deg (-X Left) places 'I' (ON) at Top (+Z) and 'O' (OFF) at Bottom (-Z)
+SWITCH_PANEL_T = 2.2         # Local clamping wall thickness (KCD1-5 clips require <= 3.0 mm panel to latch)
+SWITCH_CBORE_DIA = 24.0      # Rear counterbore inner dia at Y = 2.2 mm for 5.2 mm top/bottom snap-clip expansion
+SWITCH_CUT_W = 19.2          # Used when SWITCH_SHAPE == "rect"
+SWITCH_CUT_H = 13.0          # Used when SWITCH_SHAPE == "rect"
+SWITCH_CUT_FILLET = 0.8      # Corner radius when SWITCH_SHAPE == "rect"
+
+# Components 3 & 5: 2x OONO D-1384 VER: 1.0 6-Position ATC/ATO Fuse Blocks (12V Left & 5V Right)
+# Both oriented identically along Y: DC INPUT facing Front (-Y), 6x fuses on Left (-X), 12x outputs facing Right (+X)
+OONO_W = 47.8                # Carrier width along X across front/rear molded endcaps
+OONO_BODY_L = 93.5           # Carrier body length along Y (outer endcap face to outer endcap face)
+OONO_HOLE_PITCH = 99.5       # Center-to-center M3 mounting slot pitch along Y (+-49.75 mm)
+OONO_TOTAL_L = 105.2         # Overall length including front/rear mounting ears (+-52.60 mm)
+OONO_SLOT_W = 3.4            # Mounting tab slot width (fits M3 hardware cleanly)
+OONO_H = 37.5                # Overall height including installed ATC blade fuses
+OONO_ENDCAP_L = 10.5         # Y-depth of coplanar endcap support bar under each molded endcap
+OONO_CLEAR = 0.40            # Per-side XY FDM clearance around 47.8 x 93.5 mm endcaps
+
+FUSE1_X = -79.5              # Left 12V Block: spans X in [-103.4, -55.6] (1.6 mm from -105.0 left wall; 23.0 mm wire corridor on right)
+FUSE2_X = 56.5               # Right 5V Block: spans X in [+32.6, +80.4] (24.6 mm wire exit corridor on right before +105.0 right wall)
+FUSE_Y = 92.0                # Parallel central depth: body Y in [45.25, 138.75], M3 holes at Y = 42.25 & 141.75, tabs in [39.4, 144.6]
+
+# Component 4: 12V-to-5V Buck Converter (TOBSUN EA50-5V, Center-Front with Terminals Facing Front -Y)
+BUCK_BODY_X = 50.25          # Body width along X (excluding left/right mounting ears)
+BUCK_BODY_Y = 52.9           # Depth along Y (from front terminal face to flat rear back edge)
 BUCK_H = 20.0                # Height
-BUCK_MOUNT_PITCH = 56.5      # Center-to-center Y distance between front & rear mounting ears
-BUCK_HOLE_FROM_BACK = 19.0   # Distance from back edge (X = -103.5) to mounting hole axis
-BUCK_LEFT_X = -103.5         # 1.5 mm clearance from X = -105.0 inner left wall
-BUCK_CENTER_X = BUCK_LEFT_X + BUCK_L / 2.0   # -77.05 mm (right terminal face at -50.6 mm)
-BUCK_HOLE_X = BUCK_LEFT_X + BUCK_HOLE_FROM_BACK  # -84.50 mm
-BUCK_CENTER_Y = 66.5         # Body spans Y in [41.375, 91.625]; ear holes at Y = 38.25 and 94.75
+BUCK_MOUNT_PITCH = 56.5      # Center-to-center X distance between left & right mounting ears (+-28.25 mm)
+BUCK_HOLE_FROM_BACK = 19.0   # Y distance forward from rear (+Y) back edge to mounting ear hole line
+BUCK_X = -7.5                # Body spans X in [-32.625, +17.625]; ear holes at X = -35.75 & +20.75
+BUCK_FRONT_Y = 36.0          # Front screw terminal face at Y = 36.0 (clears KCD1-5 spades; open front wiring corridor)
+BUCK_BACK_Y = BUCK_FRONT_Y + BUCK_BODY_Y          # 88.90 mm
+BUCK_CENTER_Y = BUCK_FRONT_Y + BUCK_BODY_Y / 2.0  # 62.45 mm
+BUCK_HOLE_Y = BUCK_BACK_Y - BUCK_HOLE_FROM_BACK   # 69.90 mm
 
-# Component 3: Shelly EM Mini Gen4 Smart Energy Meter (Front-Center Press-Fit Pocket)
-# Oriented with 4 screw terminals facing FRONT (-Y).
-SHELLY_W = 33.1              # Width along X (terminal side)
-SHELLY_L = 28.1              # Length along Y
-SHELLY_H = 16.15             # Height along Z
-SHELLY_TOL = 0.25            # Total press-fit clearance (+0.125 mm per side)
-SHELLY_POCKET_W = SHELLY_W + SHELLY_TOL  # 33.35 mm
-SHELLY_POCKET_L = SHELLY_L + SHELLY_TOL  # 28.35 mm
-SHELLY_RELIEF_DEPTH = 1.0    # 1.0 mm recess into the 3.5 mm floor (pocket floor at Z = 2.5 mm)
-SHELLY_RIM_H = 4.0           # 4.0 mm proud retaining wall above floor (5.0 mm total wall height from Z = 2.5 to 7.5)
-SHELLY_WALL_T = 2.2          # Retaining frame wall thickness
-SHELLY_CENTER_X = -21.0      # Spans X in [-37.675, -4.325] (clears Buck terminals at -50.6 & PSU at +5.35)
-SHELLY_CENTER_Y = 53.0       # Spans Y in [38.825, 67.175] (terminals at Y = 38.825 facing front)
-
-# Component 4: New 12V Power Supply (NOVBO ECV-036P-012-31, Front/Middle-Right)
-# Tapered body: base is 89.3 x 48.1 mm (nominal width 47.5 mm, top 88.3 x 46.9 mm), height 27.5 mm.
-# Ovular bolt holes (5.0 mm L x 4.0 mm W) at Front-Left (-X, -Y) and Rear-Right (+X, +Y) corners,
-# centered 5.0 mm from width edges and 5.25 mm from length edges.
-PSU_BASE_L = 89.3            # Base length along X
-PSU_BASE_W = 48.1            # Base width along Y (nominal 47.5 mm)
-PSU_NOM_W = 47.5             # Nominal width for hole inset reference
-PSU_H = 27.5                 # Height
-PSU_HOLE_INSET_Y = 5.0       # 5.0 mm from width edges
-PSU_HOLE_INSET_X = 5.25      # 5.25 mm from length edges (centers M3 screw in 5x4 mm oval slot)
-PSU_HOLE_DX = PSU_BASE_L / 2.0 - PSU_HOLE_INSET_X  # 44.65 - 5.25 = 39.40 mm (78.80 mm X-pitch)
-PSU_HOLE_DY = (PSU_BASE_W + PSU_NOM_W) / 4.0 - PSU_HOLE_INSET_Y  # 23.90 - 5.0 = 18.90 mm (37.80 mm Y-pitch)
-PSU_CENTER_X = 50.0          # Base spans X in [+5.35, +94.65] (10.35 mm right wall clearance)
-PSU_CENTER_Y = 46.0          # Base spans Y in [21.95, 70.05]
-
-# Component 5: 2x Red 4-Position Terminal Bus Bars (5V+ Left & 12V+ Right, Rear Row)
-BUS4_L = 65.0                # Overall length
-BUS4_EAR_W = 13.0            # Mounting ear width
-BUS4_BODY_W = 16.5           # Body width envelope with red cover
-BUS4_H = 36.5                # Total height with cover
-BUS4_PITCH = 55.0            # Center-to-center mounting slot spacing
-BUS4_LEFT_X = -66.0          # Rear-Left (5V+ rail): spans X in [-98.5, -33.5], holes at -93.5 & -38.5
-BUS4_RIGHT_X = 66.0          # Rear-Right (12V+ rail): spans X in [+33.5, +98.5], holes at +38.5 & +93.5
-BUS4_Y = 119.0               # Rear row Y center (18 mm in front of rear wall for outgoing wire loops)
-
-# Component 6: 1x Green 8-Position Terminal Ground Bus Bar (Shared Negative Rail, Center-Rear Staggered)
-BUS8_L = 97.0                # Overall length
-BUS8_EAR_W = 13.0            # Mounting ear width
-BUS8_BODY_W = 16.5           # Body width envelope with green cover
-BUS8_H = 36.5                # Total height with cover
-BUS8_PITCH = 83.0            # Center-to-center mounting slot spacing
-BUS8_CENTER_X = 0.0          # Spans X in [-48.5, +48.5], holes at -41.5 & +41.5 (clears Buck at -50.6)
-BUS8_Y = 95.0                # Staggered 24.0 mm forward of the two Red Bus Bars (Y = 119.0)
+# Component 6: Rear Bulkhead Device Output Cable Slots (Shifted +X Right to Match Wire Exit Corridors)
+REAR_PORT_PITCH = 17.5       # Center-to-center spacing within each 3-slot group
+REAR_LEFT_CENTER_X = -46.0   # Shifted +16.5 mm right from -62.5 -> slots at [-63.5, -46.0, -28.5]
+REAR_RIGHT_CENTER_X = 77.5   # Shifted +15.0 mm right from +62.5 -> slots at [+60.0, +77.5, +95.0]
 
 
 # ==============================================================================
@@ -157,29 +140,50 @@ def build_pdu() -> Part:
                     with Locations((sx, sz)):
                         SlotOverall(MOUNT_SLOT_W, MOUNT_SLOT_H, mode=Mode.SUBTRACT)
 
-            # 2x M3 Heat-Set Insert Mounting Holes for AC Inlet (56.0 mm pitch)
-            for dx in (-AC_MOUNT_PITCH / 2.0, AC_MOUNT_PITCH / 2.0):
-                with Locations((AC_X + dx, AC_Z)):
-                    Circle(M3_INSERT_ID / 2.0, mode=Mode.SUBTRACT)
+            # 4x M3 Heat-Set Insert Mounting Holes for XT60-M4 Panel Mount (square pitch)
+            for dx in (-XT60_MOUNT_PITCH / 2.0, XT60_MOUNT_PITCH / 2.0):
+                for dz in (-XT60_MOUNT_PITCH / 2.0, XT60_MOUNT_PITCH / 2.0):
+                    with Locations((XT60_X + dx, XT60_Z + dz)):
+                        Circle(M3_INSERT_ID / 2.0, mode=Mode.SUBTRACT)
 
         extrude(amount=-FACEPLATE_T)  # Plane.XZ normal is -Y, so -FACEPLATE_T extrudes into +Y [0, +4.0]
 
-        # Rear reinforcement bosses on faceplate for AC Inlet M3 heat-set inserts (Y in [4.0, 6.0])
+        # Rear reinforcement bosses on faceplate for XT60-M4 M3 heat-set inserts (Y in [4.0, 6.0])
         with BuildSketch(Plane.XZ.offset(-FACEPLATE_T)):
-            for dx in (-AC_MOUNT_PITCH / 2.0, AC_MOUNT_PITCH / 2.0):
-                with Locations((AC_X + dx, AC_Z)):
-                    Circle(M3_BOSS_OD / 2.0)
-                    Circle(M3_INSERT_ID / 2.0, mode=Mode.SUBTRACT)
+            for dx in (-XT60_MOUNT_PITCH / 2.0, XT60_MOUNT_PITCH / 2.0):
+                for dz in (-XT60_MOUNT_PITCH / 2.0, XT60_MOUNT_PITCH / 2.0):
+                    with Locations((XT60_X + dx, XT60_Z + dz)):
+                        Circle(M3_BOSS_OD / 2.0)
+                        Circle(M3_INSERT_ID / 2.0, mode=Mode.SUBTRACT)
         extrude(amount=-2.0)
 
-        # Cut the 120V AC Inlet Rectangular Body Cutout cleanly through both faceplate and rear boss (Y in [0, 6.5])
-        with BuildSketch(Plane.XZ):
-            with Locations((AC_X, AC_Z)):
-                RectangleRounded(AC_CUT_W, AC_CUT_H, AC_CUT_FILLET)
-        extrude(amount=-(FACEPLATE_T + 2.5), mode=Mode.SUBTRACT)
+        # Cut the XT60-M4 circular rear barrel pass-through & Master Switch cutout cleanly through faceplate
+        with BuildSketch(Plane.XZ.offset(0.1)):
+            with Locations((XT60_X, XT60_Z)):
+                Circle(XT60_CUT_DIA / 2.0)
+            with Locations((SWITCH_X, SWITCH_Z)):
+                if SWITCH_SHAPE == "round":
+                    Circle(SWITCH_CUT_DIA / 2.0)
+                    # Anti-rotation keyway slot (180 deg = -X Left -> 'I' ON at Top, 'O' OFF at Bottom)
+                    with Locations(Rotation(0, 0, SWITCH_KEY_ANGLE)):
+                        Rectangle(SWITCH_KEY_R, SWITCH_KEY_W, align=(Align.MIN, Align.CENTER))
+                else:
+                    RectangleRounded(SWITCH_CUT_W, SWITCH_CUT_H, SWITCH_CUT_FILLET)
+        extrude(amount=-(FACEPLATE_T + 2.6), mode=Mode.SUBTRACT)
+
+        # Rear 45-deg conical snap-clip relief counterbore so KCD1-5 clips latch onto a 2.2 mm wall
+        if SWITCH_SHAPE == "round" and SWITCH_PANEL_T < FACEPLATE_T:
+            cbore_depth = (FACEPLATE_T + 0.1) - SWITCH_PANEL_T
+            with BuildSketch(Plane.XZ.offset(-SWITCH_PANEL_T)):
+                with Locations((SWITCH_X, SWITCH_Z)):
+                    Circle(SWITCH_CBORE_DIA / 2.0)
+            with BuildSketch(Plane.XZ.offset(-(FACEPLATE_T + 0.1))):
+                with Locations((SWITCH_X, SWITCH_Z)):
+                    Circle(SWITCH_CBORE_DIA / 2.0 + cbore_depth)
+            loft(mode=Mode.SUBTRACT)
 
         # ----------------------------------------------------------------------
-        # B. CAGE FLOOR & PERIMETER WALLS (X in [-108, +108], Y in [4.0, 140.0])
+        # B. CAGE FLOOR & PERIMETER WALLS (X in [-108, +108], Y in [4.0, 170.0])
         # ----------------------------------------------------------------------
         # Floor plate (Z in [0.0, FLOOR_T])
         with BuildSketch(Plane.XY):
@@ -187,7 +191,7 @@ def build_pdu() -> Part:
                 Rectangle(CAGE_OUTER_W, CAGE_DEPTH - FACEPLATE_T, align=(Align.CENTER, Align.MIN))
         extrude(amount=FLOOR_T)
 
-        # Left & Right Side Walls (X = +-106.5 center, Y in [4.0, 140.0], Z in [0.0, SIDE_WALL_H])
+        # Left & Right Side Walls (X = +-106.5 center, Y in [4.0, 170.0], Z in [0.0, SIDE_WALL_H])
         for side_x in (-CAGE_OUTER_W / 2.0 + WALL_T / 2.0, CAGE_OUTER_W / 2.0 - WALL_T / 2.0):
             with BuildSketch(Plane.XY):
                 with Locations((side_x, FACEPLATE_T)):
@@ -217,196 +221,172 @@ def build_pdu() -> Part:
                     )
                 extrude(amount=WALL_T)
 
-        # Rear Bulkhead Wall (Y in [137.0, 140.0], Z in [0.0, REAR_WALL_H])
+        # Rear Bulkhead Wall (Y in [167.0, 170.0], Z in [0.0, REAR_WALL_H])
         with BuildSketch(Plane.XY):
             with Locations((0.0, CAGE_DEPTH - WALL_T)):
                 Rectangle(CAGE_OUTER_W, WALL_T, align=(Align.CENTER, Align.MIN))
         extrude(amount=REAR_WALL_H)
 
         # ----------------------------------------------------------------------
-        # C. PROTECTIVE 120V AC ISOLATION BAFFLE (With Right Exit to Shelly & PSU)
+        # C. COMPONENT MOUNTING BOSSES & COPLANAR PLINTHS (M3 Heat-Set Inserts)
         # ----------------------------------------------------------------------
-        # Shields the 120V AC inlet quick-disconnect lugs from the TOBSUN Buck Converter behind it (Y >= 36 mm)
-        # while providing an open pass-through gap on the right (Y in [16, 33]) toward the Shelly & NOVBO PSU AC input.
-        AC_BAFFLE_H = 24.0
-        with BuildSketch(Plane.XY.offset(FLOOR_T)):
-            # Front-right short return wall at X = -34.0, Y in [4.0, 15.0] (clears AC boss at X = -37.25)
-            with Locations((-34.0, FACEPLATE_T)):
-                Rectangle(2.5, 11.0, align=(Align.CENTER, Align.MIN))
-            # Rear shield wall at Y = 33.0, X in [-96.0, -42.0] (clears Buck front ear boss at X=-84.5, Y=38.25)
-            with Locations((-69.0, 33.0)):
-                Rectangle(54.0, 2.5, align=(Align.CENTER, Align.CENTER))
-        extrude(amount=AC_BAFFLE_H)
-
-        # ----------------------------------------------------------------------
-        # D. SHELLY EM MINI GEN4 PRESS-FIT & VHB CRADLE POCKET
-        # ----------------------------------------------------------------------
-        # 1. Subtract the 1.0 mm deep inner press-fit relief pocket (33.35 x 28.35 mm) into the 3.5 mm floor (Z = 2.5..3.5)
-        with BuildSketch(Plane.XY.offset(FLOOR_T)):
-            with Locations((SHELLY_CENTER_X, SHELLY_CENTER_Y)):
-                RectangleRounded(SHELLY_POCKET_W, SHELLY_POCKET_L, 0.8)
-        extrude(amount=-SHELLY_RELIEF_DEPTH, mode=Mode.SUBTRACT)
-
-        # 2. Extrude the 4.0 mm proud press-fit retaining cradle tabs around the pocket perimeter (Z = 3.5..7.5 mm)
-        #    Leaves a 23.0 mm wide open front (-Y) cutaway for the 4 screw terminals (O, O, L, N)
-        #    and 8.0 mm side gaps on Left/Right for easy finger grip.
-        with BuildSketch(Plane.XY.offset(FLOOR_T)):
-            with Locations((SHELLY_CENTER_X, SHELLY_CENTER_Y)):
-                # Rear wall (+Y)
-                with Locations((0.0, SHELLY_POCKET_L / 2.0 + SHELLY_WALL_T / 2.0)):
-                    Rectangle(SHELLY_POCKET_W + 2 * SHELLY_WALL_T, SHELLY_WALL_T)
-                # Front-Left & Front-Right corner retainer lips (-Y, leaving center 23.35 mm open for terminals)
-                for sx in (-1.0, 1.0):
-                    with Locations((sx * (SHELLY_POCKET_W / 2.0 - 2.5 + SHELLY_WALL_T / 2.0), -SHELLY_POCKET_L / 2.0 - SHELLY_WALL_T / 2.0)):
-                        Rectangle(5.0 + SHELLY_WALL_T, SHELLY_WALL_T)
-                # Left & Right side walls (split into front and rear segments with central 8.0 mm finger-pry gap)
-                for sx in (-1.0, 1.0):
-                    for sy in (-1.0, 1.0):
-                        seg_len = (SHELLY_POCKET_L - 8.0) / 2.0
-                        with Locations((sx * (SHELLY_POCKET_W / 2.0 + SHELLY_WALL_T / 2.0), sy * (SHELLY_POCKET_L / 2.0 - seg_len / 2.0))):
-                            Rectangle(SHELLY_WALL_T, seg_len)
-        extrude(amount=SHELLY_RIM_H)
-
-        # ----------------------------------------------------------------------
-        # E. COMPONENT MOUNTING BOSSES (M3 Heat-Set Threaded Inserts)
-        # ----------------------------------------------------------------------
-        # 1. Standard-height (2.0 mm proud, Z_top = 5.5 mm) M3 bosses:
-        #    - TOBSUN EA50-5V Buck Converter (2x front/rear ears at X = -84.50, Y = 66.5 +- 28.25)
-        #    - NOVBO 12V Power Supply (2x diagonal corner ears: Front-Left & Rear-Right)
-        std_boss_coords = [
-            # TOBSUN EA50-5V Buck Converter ears (56.5 mm Y-pitch, 19.0 mm from left edge)
-            (BUCK_HOLE_X, BUCK_CENTER_Y - BUCK_MOUNT_PITCH / 2.0),
-            (BUCK_HOLE_X, BUCK_CENTER_Y + BUCK_MOUNT_PITCH / 2.0),
-            # NOVBO 12V Power Supply diagonal bolt holes (Front-Left -X/-Y & Rear-Right +X/+Y)
-            (PSU_CENTER_X - PSU_HOLE_DX, PSU_CENTER_Y - PSU_HOLE_DY),
-            (PSU_CENTER_X + PSU_HOLE_DX, PSU_CENTER_Y + PSU_HOLE_DY),
+        # 1. TOBSUN EA50-5V Buck Converter (2.0 mm proud bosses, Z_top = 5.5 mm, terminals facing Front -Y)
+        buck_boss_coords = [
+            (BUCK_X - BUCK_MOUNT_PITCH / 2.0, BUCK_HOLE_Y),
+            (BUCK_X + BUCK_MOUNT_PITCH / 2.0, BUCK_HOLE_Y),
+        ]
+        # Flat leveling support pads under unbolted front terminal corners (Z_top = 5.5 mm, no hole)
+        buck_support_pads = [
+            (BUCK_X - BUCK_BODY_X / 2.0 + 5.5, BUCK_FRONT_Y + 6.0),
+            (BUCK_X + BUCK_BODY_X / 2.0 - 5.5, BUCK_FRONT_Y + 6.0),
         ]
 
-        # Flat leveling support pads (2.0 mm proud, Z_top = 5.5 mm, no hole) under unbolted corners
-        std_support_pads = [
-            # TOBSUN Buck Converter right-side (terminal side) support pads
-            (BUCK_CENTER_X + BUCK_L / 2.0 - 5.5, BUCK_CENTER_Y - BUCK_W / 2.0 + 5.5),
-            (BUCK_CENTER_X + BUCK_L / 2.0 - 5.5, BUCK_CENTER_Y + BUCK_W / 2.0 - 5.5),
-            # NOVBO 12V Power Supply other 2 corners (Front-Right +X/-Y & Rear-Left -X/+Y)
-            (PSU_CENTER_X + PSU_HOLE_DX, PSU_CENTER_Y - PSU_HOLE_DY),
-            (PSU_CENTER_X - PSU_HOLE_DX, PSU_CENTER_Y + PSU_HOLE_DY),
-        ]
-
-        # 2. Low-profile (1.0 mm proud, Z_top = 4.5 mm) M3 bosses for the 3 Bus Bars (36.5 mm tall -> 41.0 mm top):
-        #    - Rear-Left Red 4-Position Bus Bar (5V+ Rail, 55.0 mm pitch)
-        #    - Rear-Right Red 4-Position Bus Bar (12V+ Rail, 55.0 mm pitch)
-        #    - Center-Rear Staggered Green 8-Position Ground Bus Bar (GND Rail, 83.0 mm pitch)
-        busbar_boss_coords = [
-            # Rear-Left 4-Way Red Bus Bar (5V+)
-            (BUS4_LEFT_X - BUS4_PITCH / 2.0, BUS4_Y),
-            (BUS4_LEFT_X + BUS4_PITCH / 2.0, BUS4_Y),
-            # Rear-Right 4-Way Red Bus Bar (12V+)
-            (BUS4_RIGHT_X - BUS4_PITCH / 2.0, BUS4_Y),
-            (BUS4_RIGHT_X + BUS4_PITCH / 2.0, BUS4_Y),
-            # Center-Rear 8-Way Green Ground Bus Bar (Shared GND)
-            (BUS8_CENTER_X - BUS8_PITCH / 2.0, BUS8_Y),
-            (BUS8_CENTER_X + BUS8_PITCH / 2.0, BUS8_Y),
-        ]
-
-        # Extrude standard 2.0 mm proud bosses + leveling pads (top at Z = 5.5 mm)
         with BuildSketch(Plane.XY.offset(FLOOR_T)):
-            for bx, by in std_boss_coords:
+            for bx, by in buck_boss_coords:
                 with Locations((bx, by)):
                     Circle(M3_BOSS_OD / 2.0)
-            for px, py in std_support_pads:
+            for px, py in buck_support_pads:
                 with Locations((px, py)):
                     Circle(4.0)
-        extrude(amount=STD_BOSS_H)
+        extrude(amount=BUCK_BOSS_H)
 
-        # Extrude bus bar 1.0 mm proud bosses + center body support pads (top at Z = 4.5 mm)
+        # 2. Dual OONO D-1384 Fuse Blocks (1.0 mm proud coplanar endcap support bars + M3 ear bosses, Z_top = 4.5 mm)
+        fuse_boss_coords = [
+            (FUSE1_X, FUSE_Y - OONO_HOLE_PITCH / 2.0),
+            (FUSE1_X, FUSE_Y + OONO_HOLE_PITCH / 2.0),
+            (FUSE2_X, FUSE_Y - OONO_HOLE_PITCH / 2.0),
+            (FUSE2_X, FUSE_Y + OONO_HOLE_PITCH / 2.0),
+        ]
+
         with BuildSketch(Plane.XY.offset(FLOOR_T)):
-            for bx, by in busbar_boss_coords:
-                with Locations((bx, by)):
-                    Circle(M3_BOSS_OD / 2.0)
-            # Center anti-flex support pads under each bus bar bridge
-            for cx, cy in ((BUS4_LEFT_X, BUS4_Y), (BUS4_RIGHT_X, BUS4_Y), (BUS8_CENTER_X, BUS8_Y)):
-                with Locations((cx, cy)):
-                    Rectangle(14.0, BUS4_EAR_W)
-        extrude(amount=BUSBAR_BOSS_H)
+            for fx in (FUSE1_X, FUSE2_X):
+                # Coplanar support bars directly under the front & rear 47.8 mm-wide molded endcaps
+                for sign_y in (-1.0, 1.0):
+                    endcap_cy = FUSE_Y + sign_y * (OONO_BODY_L / 2.0 - OONO_ENDCAP_L / 2.0)
+                    hole_y = FUSE_Y + sign_y * (OONO_HOLE_PITCH / 2.0)
+                    with Locations((fx, endcap_cy)):
+                        RectangleRounded(OONO_W + 2.0 * OONO_CLEAR, OONO_ENDCAP_L, 2.0)
+                    # Seamless bridge from endcap bar out to the M3 mounting ear boss
+                    with Locations((fx, (endcap_cy + hole_y) / 2.0)):
+                        Rectangle(M3_BOSS_OD, abs(hole_y - endcap_cy))
+                    with Locations((fx, hole_y)):
+                        Circle(M3_BOSS_OD / 2.0)
+        extrude(amount=FUSE_BOSS_H)
 
-        # Cut M3 heat-set insert blind bores into standard bosses (from Z = 5.5 down to Z = 1.2)
-        with BuildSketch(Plane.XY.offset(FLOOR_T + STD_BOSS_H)):
-            for bx, by in std_boss_coords:
+        # Cut M3 heat-set insert blind bores into TOBSUN bosses (from Z = 5.5 down to Z = 1.2)
+        with BuildSketch(Plane.XY.offset(FLOOR_T + BUCK_BOSS_H)):
+            for bx, by in buck_boss_coords:
                 with Locations((bx, by)):
                     Circle(M3_INSERT_ID / 2.0)
         extrude(amount=-4.3, mode=Mode.SUBTRACT)
 
-        # Cut M3 heat-set insert blind bores into bus bar bosses (from Z = 4.5 down to Z = 1.0)
-        with BuildSketch(Plane.XY.offset(FLOOR_T + BUSBAR_BOSS_H)):
-            for bx, by in busbar_boss_coords:
+        # Cut M3 heat-set insert blind bores into OONO fuse block bosses (from Z = 4.5 down to Z = 1.0)
+        with BuildSketch(Plane.XY.offset(FLOOR_T + FUSE_BOSS_H)):
+            for bx, by in fuse_boss_coords:
                 with Locations((bx, by)):
                     Circle(M3_INSERT_ID / 2.0)
         extrude(amount=-3.5, mode=Mode.SUBTRACT)
 
         # ----------------------------------------------------------------------
-        # F. SQUARE ALIGNMENT GUIDE RIBS FOR PSU, BUCK CONVERTER & BUS BARS
+        # D. SQUARE ALIGNMENT GUIDE RIBS FOR BUCK CONVERTER & DUAL FUSE BLOCKS
         # ----------------------------------------------------------------------
-        # Ensures every component seats 100% square to the chassis axes before tightening screws.
+        # 1. TOBSUN Buck Converter rear (+Y) backstop ribs (registers back edge at Y = 88.90 mm so terminals point straight -Y)
         with BuildSketch(Plane.XY.offset(FLOOR_T)):
-            # 1. NOVBO 12V Power Supply front & rear alignment guide tabs (89.3 x 48.1 mm base + 0.35 mm clearance/side)
-            for gx in (PSU_CENTER_X - 22.0, PSU_CENTER_X + 22.0):
-                with Locations((gx, PSU_CENTER_Y - PSU_BASE_W / 2.0 - 1.35)):
-                    Rectangle(16.0, 2.0)
-                with Locations((gx, PSU_CENTER_Y + PSU_BASE_W / 2.0 + 1.35)):
-                    Rectangle(16.0, 2.0)
-            # 2. TOBSUN Buck Converter left-edge backstop ribs (registers back face at X = -103.5 mm, bonded into left wall)
-            for gy in (BUCK_CENTER_Y - 14.0, BUCK_CENTER_Y + 14.0):
-                with Locations((BUCK_LEFT_X - 1.25, gy)):
-                    Rectangle(2.5, 10.0)
-        extrude(amount=STD_BOSS_H + 1.8)
+            for gx in (BUCK_X - 14.0, BUCK_X + 14.0):
+                with Locations((gx, BUCK_BACK_Y + 0.35 + 0.9)):
+                    Rectangle(10.0, 1.8)
+        extrude(amount=BUCK_BOSS_H + 1.8)
 
-        # 3. Bus Bar Square Alignment Channels (front & rear ear guide ledges around the 13.0 mm ears)
+        # 2. OONO D-1384 4-Side Endcap Alignment Cradles (1.8 mm proud above Z = 4.5 mm mounting plane)
+        inner_left_wall_x = -CAGE_OUTER_W / 2.0 + WALL_T  # -105.0 mm
+        f1_left_gap = (FUSE1_X - OONO_W / 2.0 - OONO_CLEAR) - inner_left_wall_x  # 1.20 mm rib bonded to left wall
+
         with BuildSketch(Plane.XY.offset(FLOOR_T)):
-            for bx in (BUS4_LEFT_X - BUS4_PITCH / 2.0, BUS4_LEFT_X + BUS4_PITCH / 2.0,
-                       BUS4_RIGHT_X - BUS4_PITCH / 2.0, BUS4_RIGHT_X + BUS4_PITCH / 2.0):
-                with Locations((bx, BUS4_Y + BUS4_EAR_W / 2.0 + 1.2)):
-                    Rectangle(10.0, 1.8)
-                with Locations((bx, BUS4_Y - BUS4_EAR_W / 2.0 - 1.2)):
-                    Rectangle(10.0, 1.8)
-            for bx in (BUS8_CENTER_X - BUS8_PITCH / 2.0, BUS8_CENTER_X + BUS8_PITCH / 2.0):
-                with Locations((bx, BUS8_Y + BUS8_EAR_W / 2.0 + 1.2)):
-                    Rectangle(10.0, 1.8)
-                with Locations((bx, BUS8_Y - BUS8_EAR_W / 2.0 - 1.2)):
-                    Rectangle(10.0, 1.8)
-        extrude(amount=BUSBAR_BOSS_H + 1.8)
+            for sign_y in (-1.0, 1.0):
+                endcap_cy = FUSE_Y + sign_y * (OONO_BODY_L / 2.0 - OONO_ENDCAP_L / 2.0)
+                y_stop = FUSE_Y + sign_y * (OONO_BODY_L / 2.0 + OONO_CLEAR + 0.9)
+
+                # Left Fuse Block (-X side bonded into left wall; +X side standalone guide)
+                if f1_left_gap > 0.4:
+                    with Locations((inner_left_wall_x + f1_left_gap / 2.0, endcap_cy)):
+                        Rectangle(f1_left_gap, OONO_ENDCAP_L)
+                with Locations((FUSE1_X + OONO_W / 2.0 + OONO_CLEAR + 0.9, endcap_cy)):
+                    Rectangle(1.8, OONO_ENDCAP_L)
+
+                # Right Fuse Block (-X and +X standalone side guides)
+                for sign_x in (-1.0, 1.0):
+                    with Locations((FUSE2_X + sign_x * (OONO_W / 2.0 + OONO_CLEAR + 0.9), endcap_cy)):
+                        Rectangle(1.8, OONO_ENDCAP_L)
+
+                # Front & Rear (+-Y) endcap stops on both blocks (placed outboard of the central mounting ears)
+                for fx in (FUSE1_X, FUSE2_X):
+                    for dx in (-15.0, 15.0):
+                        with Locations((fx + dx, y_stop)):
+                            Rectangle(10.0, 1.8)
+        extrude(amount=FUSE_BOSS_H + 1.8)
 
         # ----------------------------------------------------------------------
-        # G. BOTTOM FLOOR VENTILATION SLOTS & FLUSH ZIP-TIE ANCHOR BRIDGES
+        # E. BOTTOM FLOOR VENTILATION SLOTS & FLUSH ZIP-TIE ANCHOR BRIDGES
         # ----------------------------------------------------------------------
-        # 1. Ventilation slots under the NOVBO 12V PSU and TOBSUN Buck Converter
+        # 1. Ventilation slots under TOBSUN Buck Converter & both OONO D-1384 Fuse Blocks
         with BuildSketch(Plane.XY):
-            # Under NOVBO 12V Power Supply (X in [+22, +78], Y = 46.0)
-            for vx in range(22, 80, 14):
-                with Locations((vx, PSU_CENTER_Y)):
-                    SlotOverall(26.0, 6.0, rotation=90)
-            # Under TOBSUN Buck Converter (X = -68.0, Y in [50, 83])
-            for vy in (52.0, 66.5, 81.0):
-                with Locations((BUCK_CENTER_X + 6.0, vy)):
-                    SlotOverall(20.0, 5.5, rotation=0)
+            # Under TOBSUN potted body
+            for vy in (BUCK_CENTER_Y - 11.0, BUCK_CENTER_Y + 2.0, BUCK_CENTER_Y + 15.0):
+                with Locations((BUCK_X, vy)):
+                    SlotOverall(22.0, 5.5, rotation=0)
+            # Under central raised channel of Left & Right OONO Fuse Blocks (clear of front/rear endcaps)
+            for fx in (FUSE1_X, FUSE2_X):
+                for vy in (FUSE_Y - 20.0, FUSE_Y, FUSE_Y + 20.0):
+                    with Locations((fx, vy)):
+                        SlotOverall(24.0, 5.5, rotation=0)
         extrude(amount=FLOOR_T, mode=Mode.SUBTRACT)
 
-        # 2. Flush Zip-Tie Anchor Bridges for Clean Wire Management
+        # 2. Flush Zip-Tie Anchor Bridges for Organized Cable Management
+        #    rot == 0  -> strap runs along X (clamps front-to-back Y wires)
+        #    rot == 90 -> strap runs along Y (clamps left-to-right X wires)
+        rear_left_xs = [
+            REAR_LEFT_CENTER_X - REAR_PORT_PITCH,
+            REAR_LEFT_CENTER_X,
+            REAR_LEFT_CENTER_X + REAR_PORT_PITCH,
+        ]
+        rear_right_xs = [
+            REAR_RIGHT_CENTER_X - REAR_PORT_PITCH,
+            REAR_RIGHT_CENTER_X,
+            REAR_RIGHT_CENTER_X + REAR_PORT_PITCH,
+        ]
+
         ziptie_anchors = [
-            # Front wire corridor (between AC Inlet / Shelly / PSU front)
-            (-36.0, 22.0, 0),
-            (-10.0, 22.0, 0),
-            # Between TOBSUN Buck terminals, Shelly, and Green 8-Way Bus Bar
-            (-45.0, 78.0, 90),
-            (-21.0, 78.0, 0),
-            (15.0, 78.0, 0),
-            (85.0, 82.0, 90),
-            # Right side 12V output channel (next to NOVBO PSU output)
-            (98.0, 46.0, 90),
-            # Rear wire exit channels (between Bus Bars and Rear Wall ports)
-            (-66.0, 132.0, 0),
-            (-16.0, 118.0, 0),
-            (16.0, 118.0, 0),
-            (66.0, 132.0, 0),
+            # A. Front 12V Input (XT60 + Master Switch -> Left 12V Fuse Block DC INPUT)
+            (-86.0, 24.0, 0),    # 12V+ / 0V feed into Fuse Block 1 DC INPUT (left pair)
+            (-68.0, 24.0, 0),    # 12V+ / 0V feed into Fuse Block 1 DC INPUT (right pair)
+            (-45.0, 20.0, 90),   # Cross-tie between XT60 (-70) and Master Switch (-23)
+
+            # B. 12V Feed from Fuse Block 1 (V1/V-) -> TOBSUN Buck Converter (IN+/IN-)
+            (-44.0, 52.0, 0),    # Corridor guide forward from Fuse Block 1 V1/V-
+            (-18.0, 22.0, 0),    # Entry tie ahead of TOBSUN 12V IN+ / IN- terminals
+
+            # C. 5V Feed from TOBSUN Buck Converter (OUT-/OUT+) -> Right 5V Fuse Block DC INPUT
+            (4.0, 22.0, 0),      # Exit tie ahead of TOBSUN 5V OUT- / OUT+ terminals
+            (28.0, 24.0, 90),    # Horizontal bridge over to Fuse Block 2
+            (50.0, 26.0, 0),     # 5V+ / 5V- feed into Fuse Block 2 DC INPUT (left)
+            (66.0, 26.0, 0),     # 5V+ / 5V- feed into Fuse Block 2 DC INPUT (right)
+
+            # D. Left 12V Fuse Block Right-Side Output Corridor (X = -44.0) -> Shifted Left Rear Slots
+            (-44.0, 96.0, 0),
+            (-44.0, 118.0, 0),
+            (-44.0, 136.0, 0),
+            (rear_left_xs[0], 156.0, 0),
+            (rear_left_xs[1], 156.0, 0),
+            (rear_left_xs[2], 156.0, 0),
+
+            # E. Right 5V Fuse Block Right-Side Output Corridor (X = +93.0) -> Shifted Right Rear Slots
+            (93.0, 76.0, 0),
+            (93.0, 98.0, 0),
+            (93.0, 120.0, 0),
+            (93.0, 138.0, 0),
+            (rear_right_xs[0], 156.0, 0),
+            (rear_right_xs[1], 156.0, 0),
+            (rear_right_xs[2], 156.0, 0),
         ]
 
         # Cut the pair of vertical zip-tie entry/exit slots all the way through the floor
@@ -432,27 +412,28 @@ def build_pdu() -> Part:
         extrude(amount=1.5, mode=Mode.SUBTRACT)
 
         # ----------------------------------------------------------------------
-        # H. SIDE-WALL AIRFLOW WINDOWS (Support-Free Stadium Slots, Left & Right Walls Only)
+        # F. SIDE-WALL AIRFLOW WINDOWS (Support-Free Stadium Slots, Left & Right Walls Only)
         # ----------------------------------------------------------------------
         for wall_x in (-CAGE_OUTER_W / 2.0 + WALL_T / 2.0, CAGE_OUTER_W / 2.0 - WALL_T / 2.0):
             with BuildSketch(Plane.YZ.offset(wall_x)):
-                for wy in (32.0, 56.0, 80.0, 104.0, 124.0):
+                for wy in (30.0, 55.0, 80.0, 105.0, 130.0, 154.0):
                     with Locations((wy, 16.5)):
                         SlotOverall(16.0, 12.0, rotation=90)
             extrude(amount=WALL_T, both=True, mode=Mode.SUBTRACT)
 
         # ----------------------------------------------------------------------
-        # I. REAR BULKHEAD PASS-THROUGHS & STRAIN-RELIEF LOOPS (Y in [137, 140])
+        # G. REAR BULKHEAD PASS-THROUGHS & STRAIN-RELIEF LOOPS (Y in [167, 170])
         # ----------------------------------------------------------------------
-        rear_port_xs = [-80.0, -48.0, -16.0, 16.0, 48.0, 80.0]
+        # Shifted right (+X) to align with the right-hand output corridors of Fuse Block 1 & Fuse Block 2
+        rear_port_xs = rear_left_xs + rear_right_xs
 
         with BuildSketch(Plane.XZ.offset(-CAGE_DEPTH)):
             for px in rear_port_xs:
-                # Top U-channel cable exit slot (8.0 mm wide, from Z = 15.0 to Z = 28.0)
+                # Top U-channel cable exit slot (8.0 mm wide, from Z = 14.0 to Z = 28.0)
                 with Locations((px, 21.5)):
                     SlotOverall(15.0, 8.0, rotation=90)
                 # Paired zip-tie strain-relief slots on either side of the cable exit (Z = 10.0)
-                with Locations((px - 6.5, 10.0), (px + 6.5, 10.0)):
+                with Locations((px - 5.8, 10.0), (px + 5.8, 10.0)):
                     Rectangle(2.4, 5.0)
         extrude(amount=WALL_T + 1.0, mode=Mode.SUBTRACT)
 
@@ -513,9 +494,9 @@ def export_bambu_3mf(shape: Part, out_path: str) -> None:
 <model unit="millimeter" xml:lang="en-US" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02" xmlns:BambuStudio="http://schemas.bambulab.com/package/2021" xmlns:p="http://schemas.microsoft.com/3dmanufacturing/production/2015/06" requiredextensions="p">
  <metadata name="Application">BambuStudio-02.08.02.61</metadata>
  <metadata name="BambuStudio:3mfVersion">1</metadata>
- <metadata name="CreationDate">2026-11-22</metadata>
- <metadata name="ModificationDate">2026-11-22</metadata>
- <metadata name="Title">10-Inch 1U Rack DC PDU v2</metadata>
+ <metadata name="CreationDate">2026-11-29</metadata>
+ <metadata name="ModificationDate">2026-12-02</metadata>
+ <metadata name="Title">10-Inch 1U Rack DC PDU v4 (Dual OONO D-1384)</metadata>
  <resources>
   <object id="2" p:UUID="00000001-61cb-4c03-9d28-80fed5dfa1dc" type="model">
    <components>
@@ -624,7 +605,7 @@ def export_bambu_3mf(shape: Part, out_path: str) -> None:
 if __name__ == "__main__":
     part = build_pdu()
     bb = part.bounding_box()
-    print(f"PDU v2 Model Built Successfully!")
+    print(f"PDU v4 (Dual OONO D-1384) Model Built Successfully!")
     print(f"Bounding Box Min: ({bb.min.X:.2f}, {bb.min.Y:.2f}, {bb.min.Z:.2f}) mm")
     print(f"Bounding Box Max: ({bb.max.X:.2f}, {bb.max.Y:.2f}, {bb.max.Z:.2f}) mm")
     print(f"Overall Size:     {bb.size.X:.2f} W x {bb.size.Y:.2f} D x {bb.size.Z:.2f} H mm")
@@ -633,14 +614,32 @@ if __name__ == "__main__":
     export_step(part, "pdu_10inch_1u.step")
     export_stl(part, "pdu_10inch_1u.stl")
     export_bambu_3mf(part, "pdu_10inch_1u.3mf")
+    export_bambu_3mf(part, "pdu_10inch_1u_x1c.3mf")
+
+    # Export isometric SVG preview
+    try:
+        visible, hidden = part.project_to_viewport((220, -240, 180))
+        max_dim = max(*Compound(children=visible + hidden).bounding_box().size)
+        exporter = ExportSVG(scale=800 / max_dim)
+        exporter.add_layer("Visible", line_weight=0.35, line_color=(30, 41, 59))
+        exporter.add_layer("Hidden", line_weight=0.15, line_color=(148, 163, 184), line_type=LineType.HIDDEN)
+        exporter.add_shape(visible, layer="Visible")
+        exporter.add_shape(hidden, layer="Hidden")
+        exporter.write("pdu_preview_iso.svg")
+        print("Exported isometric preview pdu_preview_iso.svg")
+    except Exception as exc:
+        print(f"Skipped SVG preview export ({exc})")
 
     # Push to standalone OCP CAD Viewer (http://127.0.0.1:3939/viewer) if running
     try:
-        from ocp_vscode import Camera, set_port, show
+        try:
+            from ocp_viewer import Camera, set_port, show
+        except ImportError:
+            from ocp_vscode import Camera, set_port, show
         set_port(3939)
         show(part, names=["pdu_10inch_1u"], port=3939, reset_camera=Camera.RESET)
         print("Pushed model to OCP CAD Viewer at http://127.0.0.1:3939/viewer")
     except Exception as exc:
         print(f"OCP CAD Viewer not active ({exc}); start it with: .venv/bin/python -m ocp_viewer")
 
-    print("Exported pdu_10inch_1u.step, pdu_10inch_1u.stl, and BambuStudio-ready pdu_10inch_1u.3mf")
+    print("Exported pdu_10inch_1u.step, pdu_10inch_1u.stl, pdu_10inch_1u.3mf, and pdu_10inch_1u_x1c.3mf")
