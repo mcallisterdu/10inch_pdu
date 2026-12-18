@@ -1,5 +1,5 @@
 """
-10-Inch 1U Rack Low-Voltage DC Power Distribution Unit (PDU) Cage & Faceplate (v4 Dual OONO D-1384 Layout)
+10-Inch 1U Rack Low-Voltage DC Power Distribution Unit (PDU) Cage & Faceplate (v5 Dual OONO + ZFC39 Fan Controller)
 Designed in build123d for Bambu Lab X1C (PETG, support-free flat bed orientation)
 
 Coordinate System:
@@ -7,11 +7,13 @@ Coordinate System:
   Y: Depth  (0.0 mm Front Faceplate to +170.0 mm Rear Bulkhead)
   Z: Height (0.0 mm Tray Floor Bottom to +44.45 mm 1U Top)
 
-Supported Internal Hardware (v4 12V/5V DC-Only Architecture — Zero 120V AC):
-  1. Front-Left 12V DC Input (XT60-M4 Square Panel Mount, 38x38 mm flange):
-     - Placeholder circular rear barrel cutout (25.0 mm dia) + 4x M3 heat-set insert holes (29.0 mm square pitch)
-     - Verify barrel diameter and corner hole pitch with calipers before final print
+Supported Internal Hardware (v5 12V/5V DC-Only Architecture + Integrated PWM Fan Controller):
+  1. Front-Left 12V DC Input (Amass XT60E-M / XT60E1-M Flush Panel Mount, 27.10 x 8.10 mm flange):
+     - Rear-mounted at X = -75.0 mm (mates with PSU XT60 Female plug / XT-005 DC 5.5x2.1 -> XT60 adapter)
+     - 15.85 x 8.45 mm rounded-rectangle shroud cutout + 2x Ø2.95 mm M2.5 screw through-holes at 20.50 mm pitch (uses integrated captive M2.5 hex nuts; zero heat-set inserts)
+     - 1.0 mm deep 45-deg self-supporting rear flange pocket thins faceplate locally to 3.0 mm so the 3.00 mm XT60 shroud nose sits flush at Y = 0.0 mm
   2. Front-Center-Left 12V DC Master Power Switch (KCD1-5 20mm Round Snap-In Rocker):
+     - Positioned at X = -42.0 mm (shifted 19.0 mm left into the open X in [-55.6, -32.625] corridor between Left 12V Fuse Block and TOBSUN Buck Converter so rear spade cables miss the buck converter)
      - Cutout: 20.3 mm bore + left (-X) anti-rotation keyway notch (2.5 mm wide, 10.9 mm radial reach for 2.1 mm tab; hidden under 23.0 mm bezel, orients 'I' ON at top / 'O' OFF at bottom)
      - Rear Snap-Clip Relief: 45-deg self-supporting conical counterbore (24.0 mm dia at Y = 2.2 mm -> 27.6 mm at Y = 4.0 mm) thinning faceplate locally to 2.2 mm so KCD1-5 spring clips latch positively
   3. Left 12V Fuse Block (OONO / CZH-LABS D-1384 VER: 1.0 — 6-Position ATC/ATO Blade Fuse Module):
@@ -26,9 +28,17 @@ Supported Internal Hardware (v4 12V/5V DC-Only Architecture — Zero 120V AC):
   5. Right 5V Fuse Block (OONO / CZH-LABS D-1384 VER: 1.0 — 6-Position ATC/ATO Blade Fuse Module):
      - Parallel and identical vertical orientation to Left Fuse Block: DC INPUT facing Front (-Y), 6x ATC fuses on Left (-X), 12x output terminals (V1/V-..V6/V-) facing Right (+X)
      - Placed at X = +56.5 mm (X in [+32.6, +80.4]), Y = 92.0 mm, leaving a dedicated 24.6 mm wiring corridor on its right (X in [+80.4, +105.0]) for protruding 5V output leads
-  6. Rear Bulkhead Cable Exit Slots & Strain-Relief Loops (Shifted Right to Align with +X Wire Corridors):
-     - Left 12V Group (3x U-slots): X = -63.5, -46.0, -28.5 mm (shifted +16.5 mm right to align with Fuse Block 1's right-side wire corridor)
-     - Right 5V Group (3x U-slots): X = +60.0, +77.5, +95.0 mm (shifted +15.0 mm right to align with Fuse Block 2's right-side wire corridor)
+  6. Center-Rear 3-Channel PWM Fan Controller (ZHIYU ZFC39 V1.2, 50.0 x 43.0 mm PCB):
+     - Placed at X = -1.0 mm (X in [-26.0, +24.0]), Y = 123.5 mm (Y in [102.0, 145.0]) behind the TOBSUN buck converter and between the 12V and 5V fuse blocks
+     - Oriented 180 deg so -12V+ screw terminal faces Left (-X) directly toward Left 12V Fuse Block, and 3x 4-pin PWM fan headers (FAN1..FAN3) face Rear (+Y)
+     - Mounting: 4x 5.0 mm tall tapered standoffs (44.0 x 37.0 mm pitch, Z_top = 8.5 mm) with stepped Voron/CNC-Kitchen M3 heat-set threaded insert bores
+  7. Rear-Bulkhead Speaker / Active Buzzer Mount (Ø12.0 x 9.5 mm TMB12A12):
+     - Centered on the rear bulkhead at X = +15.75 mm (exact midpoint between 12V rear cutouts [-63.5..-28.5] and 5V rear cutouts [+60.0..+95.0]), Z = 13.5 mm
+     - Exterior 3-slot acoustic grill + Ø11.6 mm bezel recess on rear face; interior snug U-cradle with compliant grip ribs & rear axial preload fingers
+     - Flanked by 2x M3 heat-set threaded insert bosses (22.0 mm X-pitch, Z_top = 18.0 mm) + companion printable M3 bolt-down speaker retainer clamp (`pdu_buzzer_clamp.stl`)
+  8. Rear Bulkhead Cable Exit Slots & Strain-Relief Loops (Shifted Right to Align with +X Wire Corridors):
+     - Left 12V / Fan / NTC Group (3x U-slots): X = -63.5, -46.0, -28.5 mm (shifted +16.5 mm right)
+     - Right 5V Group (3x U-slots): X = +60.0, +77.5, +95.0 mm (shifted +15.0 mm right)
 """
 
 import re
@@ -61,21 +71,33 @@ FLOOR_T = 3.5                # Floor thickness (Z in [0.0, 3.5])
 SIDE_WALL_H = 30.0           # Side wall height (Z in [0.0, 30.0])
 REAR_WALL_H = 28.0           # Rear bulkhead height (Z in [0.0, 28.0])
 
-# M3 Heat-Set Threaded Insert Parameters
-M3_INSERT_ID = 4.2           # Bore diameter for standard M3 heat-set insert
-M3_BOSS_OD = 9.5             # Outer diameter of mounting standoff boss
+# M3 Heat-Set Threaded Insert Parameters (Standard + Stepped CNC-Kitchen/Voron Profile)
+M3_INSERT_ID = 4.2           # Melt bore diameter for standard M3 heat-set insert
+M3_INSERT_ENTRY_DIA = 4.55   # Self-centering top lead-in step diameter
+M3_INSERT_ENTRY_DEPTH = 0.55 # Lead-in step depth
+M3_INSERT_RELIEF_DIA = 3.4   # Bottom relief diameter for displaced plastic & M3 screw tip
+M3_BOSS_OD = 9.5             # Outer diameter of standard mounting standoff boss
 BUCK_BOSS_H = 2.0            # Standoff height above floor for Buck Converter (Z_top = 5.5 mm)
 FUSE_BOSS_H = 1.0            # Low-profile coplanar plinth for 37.5 mm tall OONO D-1384 blocks (Z_top = 4.5 + 37.5 = 42.0 < 44.45 mm)
 
-# Component 1: 12V DC Input — XT60-M4 Square Panel Mount (38x38 mm flange, Front-Left)
-# NOTE: Verify XT60_CUT_DIA and XT60_MOUNT_PITCH with calipers before final print.
-XT60_X = -70.0               # Center X on faceplate (flange spans X in [-89.0, -51.0])
-XT60_Z = FACEPLATE_H / 2.0   # Center Z (22.225 mm; 38 mm flange spans Z in [3.225, 41.225])
-XT60_CUT_DIA = 25.0          # TODO: Verify rear barrel OD + 0.5 mm clearance
-XT60_MOUNT_PITCH = 29.0      # TODO: Verify 4-corner square hole pitch (center-to-center)
+# Component 1: 12V DC Input — Amass XT60E-M (XT60E1-M) Flush Panel Mount (Front-Left, Rear-Mounted)
+# Mates with PSU XT60 Female plug (e.g. XT-005 DC 5.5x2.1 -> XT60 adapter); uses integrated captive M2.5 nuts (no heat-set inserts).
+XT60_X = -75.0               # Center X on faceplate (27.10 mm flange spans X in [-88.55, -61.45])
+XT60_Z = FACEPLATE_H / 2.0   # Center Z (22.225 mm; 8.10 mm flange spans Z in [18.175, 26.275])
+XT60_NOSE_CUT_W = 15.85      # 15.50 mm shroud nose width + 0.35 mm FDM clearance (reversible polarity fit)
+XT60_NOSE_CUT_H = 8.45       # 8.10 mm shroud nose height + 0.35 mm FDM clearance
+XT60_NOSE_CUT_FILLET = 0.80  # Corner fillet radius for shroud nose through-cutout
+XT60_MOUNT_PITCH = 20.50     # 20.50 +- 0.20 mm center-to-center M2.5 screw pitch (integrated hex nuts)
+XT60_SCREW_DIA = 2.95        # ISO 273 M2.5 normal clearance through-hole (2.9 mm + 0.05 mm vertical FDM wall allowance)
+XT60_FLANGE_W = 27.10        # Amass XT60E-M mounting flange overall width
+XT60_FLANGE_H = 8.10         # Amass XT60E-M mounting flange height (4-R1.50 corners)
+XT60_POCKET_CLEAR = 0.35     # Per-side XZ FDM clearance around rear flange seating face (27.80 x 8.80 mm)
+XT60_POCKET_FILLET = 1.60    # Corner radius for rear flange pocket (clears 4-R1.50 flange corners)
+XT60_PANEL_T = 3.0           # Local clamping thickness (1.0 mm rear pocket so 3.00 mm shroud nose sits flush at Y = 0)
 
 # Component 2: Front-Panel 12V DC Master Power Switch — KCD1-5 20mm Round Rocker (Front-Center-Left)
-SWITCH_X = -23.0             # Center X on faceplate (16.5 mm bezel-to-flange gap from XT60 at X = -51.0)
+# Shifted 19.0 mm left (from -23.0 to -42.0 mm) into the open corridor [-55.6, -32.625] so rear wires clear TOBSUN buck converter.
+SWITCH_X = -42.0             # Center X on faceplate (9.375 mm left of TOBSUN left edge at X = -32.625)
 SWITCH_Z = FACEPLATE_H / 2.0 # Center Z (22.225 mm)
 SWITCH_SHAPE = "round"       # "round" (KCD1-5 20 mm snap-in rocker) or "rect" (snap-in rectangular)
 SWITCH_CUT_DIA = 20.3        # 20.0 mm body + 0.3 mm FDM clearance (covered by 23.0 mm front bezel)
@@ -99,7 +121,7 @@ OONO_H = 37.5                # Overall height including installed ATC blade fuse
 OONO_ENDCAP_L = 10.5         # Y-depth of coplanar endcap support bar under each molded endcap
 OONO_CLEAR = 0.40            # Per-side XY FDM clearance around 47.8 x 93.5 mm endcaps
 
-FUSE1_X = -79.5              # Left 12V Block: spans X in [-103.4, -55.6] (1.6 mm from -105.0 left wall; 23.0 mm wire corridor on right)
+FUSE1_X = -79.5              # Left 12V Block: spans X in [-103.4, -55.6] (1.6 mm from -105.0 left wall)
 FUSE2_X = 56.5               # Right 5V Block: spans X in [+32.6, +80.4] (24.6 mm wire exit corridor on right before +105.0 right wall)
 FUSE_Y = 92.0                # Parallel central depth: body Y in [45.25, 138.75], M3 holes at Y = 42.25 & 141.75, tabs in [39.4, 144.6]
 
@@ -115,14 +137,65 @@ BUCK_BACK_Y = BUCK_FRONT_Y + BUCK_BODY_Y          # 88.90 mm
 BUCK_CENTER_Y = BUCK_FRONT_Y + BUCK_BODY_Y / 2.0  # 62.45 mm
 BUCK_HOLE_Y = BUCK_BACK_Y - BUCK_HOLE_FROM_BACK   # 69.90 mm
 
-# Component 6: Rear Bulkhead Device Output Cable Slots (Shifted +X Right to Match Wire Exit Corridors)
+# Component 6: ZHIYU ZFC39 V1.2 3-Channel PWM Fan Controller (Center-Rear behind Buck Converter)
+# Oriented 180 deg so -12V+ screw terminal faces Left (-X) toward 12V Fuse Block, and FAN1..FAN3 face Rear (+Y)
+ZFC_PCB_W = 50.0             # PCB width along X
+ZFC_PCB_D = 43.0             # PCB depth along Y
+ZFC_HOLE_DX = 44.0           # 4x M3 corner hole X spacing (+-22.0 mm)
+ZFC_HOLE_DY = 37.0           # 4x M3 corner hole Y spacing (+-18.5 mm)
+ZFC_STANDOFF_H = 5.0         # Clears bottom through-hole leads & fits 6.2 mm deep stepped M3 insert bore (Z_top = 8.5 mm)
+ZFC_STANDOFF_TOP_OD = 8.0    # Ø8.0 mm top face (1.9 mm wall around Ø4.2 mm insert)
+ZFC_STANDOFF_BASE_OD = 9.6   # Tapered Ø9.6 mm base for maximum shear strength
+ZFC_X = -1.0                 # PCB spans X in [-26.0, +24.0]; standoffs at X = -23.0 & +21.0
+ZFC_Y = 123.5                # PCB spans Y in [102.0, 145.0]; standoffs at Y = 105.0 & 142.0
+
+# Component 7: Rear-Bulkhead Speaker / Active Buzzer Mount (Ø12.0 x 9.5 mm TMB12A12 + 2x M3 Heat-Set Bosses)
 REAR_PORT_PITCH = 17.5       # Center-to-center spacing within each 3-slot group
-REAR_LEFT_CENTER_X = -46.0   # Shifted +16.5 mm right from -62.5 -> slots at [-63.5, -46.0, -28.5]
-REAR_RIGHT_CENTER_X = 77.5   # Shifted +15.0 mm right from +62.5 -> slots at [+60.0, +77.5, +95.0]
+REAR_LEFT_CENTER_X = -46.0   # Shifted +16.5 mm right -> slots at [-63.5, -46.0, -28.5]
+REAR_RIGHT_CENTER_X = 77.5   # Shifted +15.0 mm right -> slots at [+60.0, +77.5, +95.0]
+
+BUZZER_DIA = 12.0
+BUZZER_LEN = 9.5
+BUZZER_X = 0.5 * ((REAR_LEFT_CENTER_X + REAR_PORT_PITCH) + (REAR_RIGHT_CENTER_X - REAR_PORT_PITCH))  # +15.75 mm (exact center!)
+BUZZER_CZ = 13.5             # Cylinder Z in [7.5, 19.5], well below 28.0 mm rear bulkhead top
+BUZZER_CRADLE_CLEAR_R = 6.12 # Ø12.24 mm base pocket with 2x 0.20 mm compliant side grip ribs -> Ø11.84 mm snug fit
+BUZZER_BOSS_PITCH = 22.0     # 2x M3 heat-set insert bosses at BUZZER_X +- 11.0 mm (+4.75 & +26.75 mm)
+BUZZER_BOSS_OD = 8.8         # Solid Ø8.8 mm boss columns flanking the speaker cradle
+BUZZER_BOSS_Z_TOP = 18.0     # Top of M3 retainer bosses (1.5 mm below Ø12.0 speaker top at Z = 19.5 mm)
 
 
 # ==============================================================================
-# 2. BUILD MODEL GEOMETRY
+# 2. HELPER PRIMITIVES
+# ==============================================================================
+
+def make_stepped_m3_insert_cutter(x: float, y: float, z_top: float, total_depth: float, melt_depth: float) -> Part:
+    """Stepped CNC-Kitchen / Voron-style M3 heat-set threaded insert bore opening downward from z_top."""
+    r_entry = M3_INSERT_ENTRY_DIA / 2.0
+    r_bore = M3_INSERT_ID / 2.0
+    r_relief = M3_INSERT_RELIEF_DIA / 2.0
+    z1 = z_top - M3_INSERT_ENTRY_DEPTH
+    z2 = z1 - melt_depth
+    z_bot = z_top - total_depth
+    eps = 0.4
+
+    with BuildPart() as p:
+        with BuildSketch(Plane.XZ):
+            with BuildLine():
+                Line((0.0, z_bot), (r_relief, z_bot))
+                Line((r_relief, z_bot), (r_relief, z2 - 0.3))
+                Line((r_relief, z2 - 0.3), (r_bore, z2))
+                Line((r_bore, z2), (r_bore, z1))
+                Line((r_bore, z1), (r_entry, z_top))
+                Line((r_entry, z_top), (r_entry + 0.3, z_top + eps))
+                Line((r_entry + 0.3, z_top + eps), (0.0, z_top + eps))
+                Line((0.0, z_top + eps), (0.0, z_bot))
+            make_face()
+        revolve(axis=Axis.Z)
+    return Pos(x, y, 0.0) * p.part
+
+
+# ==============================================================================
+# 3. BUILD PDU CHASSIS GEOMETRY
 # ==============================================================================
 
 def build_pdu() -> Part:
@@ -140,27 +213,15 @@ def build_pdu() -> Part:
                     with Locations((sx, sz)):
                         SlotOverall(MOUNT_SLOT_W, MOUNT_SLOT_H, mode=Mode.SUBTRACT)
 
-            # 4x M3 Heat-Set Insert Mounting Holes for XT60-M4 Panel Mount (square pitch)
-            for dx in (-XT60_MOUNT_PITCH / 2.0, XT60_MOUNT_PITCH / 2.0):
-                for dz in (-XT60_MOUNT_PITCH / 2.0, XT60_MOUNT_PITCH / 2.0):
-                    with Locations((XT60_X + dx, XT60_Z + dz)):
-                        Circle(M3_INSERT_ID / 2.0, mode=Mode.SUBTRACT)
-
         extrude(amount=-FACEPLATE_T)  # Plane.XZ normal is -Y, so -FACEPLATE_T extrudes into +Y [0, +4.0]
 
-        # Rear reinforcement bosses on faceplate for XT60-M4 M3 heat-set inserts (Y in [4.0, 6.0])
-        with BuildSketch(Plane.XZ.offset(-FACEPLATE_T)):
-            for dx in (-XT60_MOUNT_PITCH / 2.0, XT60_MOUNT_PITCH / 2.0):
-                for dz in (-XT60_MOUNT_PITCH / 2.0, XT60_MOUNT_PITCH / 2.0):
-                    with Locations((XT60_X + dx, XT60_Z + dz)):
-                        Circle(M3_BOSS_OD / 2.0)
-                        Circle(M3_INSERT_ID / 2.0, mode=Mode.SUBTRACT)
-        extrude(amount=-2.0)
-
-        # Cut the XT60-M4 circular rear barrel pass-through & Master Switch cutout cleanly through faceplate
+        # Cut the XT60E-M flush-mount nose & 2x M2.5 screw pass-throughs + Master Switch cutout cleanly through faceplate
         with BuildSketch(Plane.XZ.offset(0.1)):
             with Locations((XT60_X, XT60_Z)):
-                Circle(XT60_CUT_DIA / 2.0)
+                RectangleRounded(XT60_NOSE_CUT_W, XT60_NOSE_CUT_H, XT60_NOSE_CUT_FILLET)
+            for dx in (-XT60_MOUNT_PITCH / 2.0, XT60_MOUNT_PITCH / 2.0):
+                with Locations((XT60_X + dx, XT60_Z)):
+                    Circle(XT60_SCREW_DIA / 2.0)
             with Locations((SWITCH_X, SWITCH_Z)):
                 if SWITCH_SHAPE == "round":
                     Circle(SWITCH_CUT_DIA / 2.0)
@@ -169,7 +230,24 @@ def build_pdu() -> Part:
                         Rectangle(SWITCH_KEY_R, SWITCH_KEY_W, align=(Align.MIN, Align.CENTER))
                 else:
                     RectangleRounded(SWITCH_CUT_W, SWITCH_CUT_H, SWITCH_CUT_FILLET)
-        extrude(amount=-(FACEPLATE_T + 2.6), mode=Mode.SUBTRACT)
+        extrude(amount=-(FACEPLATE_T + 0.6), mode=Mode.SUBTRACT)
+
+        # Rear 45-deg self-supporting flange pocket (Y in [3.0, 4.0]) so XT60E-M 3.00 mm nose sits flush at Y = 0.0
+        if XT60_PANEL_T < FACEPLATE_T:
+            xt60_pocket_depth = (FACEPLATE_T + 0.1) - XT60_PANEL_T
+            xt60_pw = XT60_FLANGE_W + 2.0 * XT60_POCKET_CLEAR
+            xt60_ph = XT60_FLANGE_H + 2.0 * XT60_POCKET_CLEAR
+            with BuildSketch(Plane.XZ.offset(-XT60_PANEL_T)):
+                with Locations((XT60_X, XT60_Z)):
+                    RectangleRounded(xt60_pw, xt60_ph, XT60_POCKET_FILLET)
+            with BuildSketch(Plane.XZ.offset(-(FACEPLATE_T + 0.1))):
+                with Locations((XT60_X, XT60_Z)):
+                    RectangleRounded(
+                        xt60_pw + 2.0 * xt60_pocket_depth,
+                        xt60_ph + 2.0 * xt60_pocket_depth,
+                        XT60_POCKET_FILLET + xt60_pocket_depth,
+                    )
+            loft(mode=Mode.SUBTRACT)
 
         # Rear 45-deg conical snap-clip relief counterbore so KCD1-5 clips latch onto a 2.2 mm wall
         if SWITCH_SHAPE == "round" and SWITCH_PANEL_T < FACEPLATE_T:
@@ -235,7 +313,6 @@ def build_pdu() -> Part:
             (BUCK_X - BUCK_MOUNT_PITCH / 2.0, BUCK_HOLE_Y),
             (BUCK_X + BUCK_MOUNT_PITCH / 2.0, BUCK_HOLE_Y),
         ]
-        # Flat leveling support pads under unbolted front terminal corners (Z_top = 5.5 mm, no hole)
         buck_support_pads = [
             (BUCK_X - BUCK_BODY_X / 2.0 + 5.5, BUCK_FRONT_Y + 6.0),
             (BUCK_X + BUCK_BODY_X / 2.0 - 5.5, BUCK_FRONT_Y + 6.0),
@@ -260,35 +337,131 @@ def build_pdu() -> Part:
 
         with BuildSketch(Plane.XY.offset(FLOOR_T)):
             for fx in (FUSE1_X, FUSE2_X):
-                # Coplanar support bars directly under the front & rear 47.8 mm-wide molded endcaps
                 for sign_y in (-1.0, 1.0):
                     endcap_cy = FUSE_Y + sign_y * (OONO_BODY_L / 2.0 - OONO_ENDCAP_L / 2.0)
                     hole_y = FUSE_Y + sign_y * (OONO_HOLE_PITCH / 2.0)
                     with Locations((fx, endcap_cy)):
                         RectangleRounded(OONO_W + 2.0 * OONO_CLEAR, OONO_ENDCAP_L, 2.0)
-                    # Seamless bridge from endcap bar out to the M3 mounting ear boss
                     with Locations((fx, (endcap_cy + hole_y) / 2.0)):
                         Rectangle(M3_BOSS_OD, abs(hole_y - endcap_cy))
                     with Locations((fx, hole_y)):
                         Circle(M3_BOSS_OD / 2.0)
         extrude(amount=FUSE_BOSS_H)
 
-        # Cut M3 heat-set insert blind bores into TOBSUN bosses (from Z = 5.5 down to Z = 1.2)
-        with BuildSketch(Plane.XY.offset(FLOOR_T + BUCK_BOSS_H)):
-            for bx, by in buck_boss_coords:
-                with Locations((bx, by)):
-                    Circle(M3_INSERT_ID / 2.0)
-        extrude(amount=-4.3, mode=Mode.SUBTRACT)
+        # 3. ZFC39 V1.2 Fan Controller 4x Tapered M3 Heat-Set Standoffs (Z_top = 8.5 mm, 44.0 x 37.0 mm pitch)
+        zfc_standoff_coords = [
+            (ZFC_X - ZFC_HOLE_DX / 2.0, ZFC_Y - ZFC_HOLE_DY / 2.0),
+            (ZFC_X + ZFC_HOLE_DX / 2.0, ZFC_Y - ZFC_HOLE_DY / 2.0),
+            (ZFC_X - ZFC_HOLE_DX / 2.0, ZFC_Y + ZFC_HOLE_DY / 2.0),
+            (ZFC_X + ZFC_HOLE_DX / 2.0, ZFC_Y + ZFC_HOLE_DY / 2.0),
+        ]
+        zfc_top_z = FLOOR_T + ZFC_STANDOFF_H  # 8.5 mm
 
-        # Cut M3 heat-set insert blind bores into OONO fuse block bosses (from Z = 4.5 down to Z = 1.0)
-        with BuildSketch(Plane.XY.offset(FLOOR_T + FUSE_BOSS_H)):
-            for bx, by in fuse_boss_coords:
-                with Locations((bx, by)):
-                    Circle(M3_INSERT_ID / 2.0)
-        extrude(amount=-3.5, mode=Mode.SUBTRACT)
+        for sx, sy in zfc_standoff_coords:
+            with BuildSketch(Plane.XY.offset(FLOOR_T - 0.2)):
+                with Locations((sx, sy)):
+                    Circle(ZFC_STANDOFF_BASE_OD / 2.0)
+            with BuildSketch(Plane.XY.offset(zfc_top_z)):
+                with Locations((sx, sy)):
+                    Circle(ZFC_STANDOFF_TOP_OD / 2.0)
+            loft()
+
+        # Cut M3 heat-set insert blind bores into TOBSUN bosses (with self-centering top chamfer)
+        for bx, by in buck_boss_coords:
+            add(make_stepped_m3_insert_cutter(bx, by, FLOOR_T + BUCK_BOSS_H, total_depth=4.3, melt_depth=3.3), mode=Mode.SUBTRACT)
+
+        # Cut M3 heat-set insert blind bores into OONO fuse block bosses (with self-centering top chamfer)
+        for bx, by in fuse_boss_coords:
+            add(make_stepped_m3_insert_cutter(bx, by, FLOOR_T + FUSE_BOSS_H, total_depth=3.5, melt_depth=2.6), mode=Mode.SUBTRACT)
+
+        # Cut stepped M3 heat-set insert bores into the 4x ZFC39 standoffs (6.3 mm deep -> 2.2 mm solid floor below)
+        for sx, sy in zfc_standoff_coords:
+            add(make_stepped_m3_insert_cutter(sx, sy, zfc_top_z, total_depth=6.3, melt_depth=4.2), mode=Mode.SUBTRACT)
 
         # ----------------------------------------------------------------------
-        # D. SQUARE ALIGNMENT GUIDE RIBS FOR BUCK CONVERTER & DUAL FUSE BLOCKS
+        # D. REAR-BULKHEAD SPEAKER / BUZZER CRADLE, ACOUSTIC GRILL & M3 BOSSES
+        # ----------------------------------------------------------------------
+        # Centered at X = +15.75 mm between the 12V and 5V rear cable cutouts
+        inner_rear_y = CAGE_DEPTH - WALL_T            # 167.0 mm
+        cradle_len = BUZZER_LEN + 0.15                # 9.65 mm pocket before rear preload fingers
+        cradle_y_back = inner_rear_y - cradle_len     # 157.35 mm
+        cradle_hw = 7.2                               # Central cradle body half-width
+        cradle_top_z = BUZZER_CZ + 4.5                # 18.0 mm (coplanar with M3 retainer bosses)
+        buzzer_boss_y = 0.5 * (cradle_y_back + inner_rear_y)  # 162.175 mm
+        buzzer_boss_xs = (BUZZER_X - BUZZER_BOSS_PITCH / 2.0, BUZZER_X + BUZZER_BOSS_PITCH / 2.0)
+
+        # 1. Extrude solid speaker cradle block + flanking M3 heat-set insert columns bonded to rear bulkhead
+        with BuildSketch(Plane.XY.offset(FLOOR_T)):
+            # Central cradle block bonded into rear wall
+            with Locations((BUZZER_X, 0.5 * (cradle_y_back + inner_rear_y + 0.4))):
+                Rectangle(BUZZER_BOSS_PITCH, inner_rear_y - cradle_y_back + 0.4)
+            # Flanking Ø8.8 mm M3 boss columns + rear wall tie-in webs
+            for bbx in buzzer_boss_xs:
+                with Locations((bbx, buzzer_boss_y)):
+                    Circle(BUZZER_BOSS_OD / 2.0)
+                with Locations((bbx, 0.5 * (buzzer_boss_y + inner_rear_y + 0.4))):
+                    Rectangle(BUZZER_BOSS_OD, inner_rear_y - buzzer_boss_y + 0.4)
+        extrude(amount=BUZZER_BOSS_Z_TOP - FLOOR_T)
+
+        # 2. Carve snug U-shaped Ø12.0 mm speaker saddle + top lead-in chamfer + 2x compliant side grip ribs
+        r_c = BUZZER_CRADLE_CLEAR_R
+        with BuildSketch(Plane.XZ.offset(-(cradle_y_back - 1.0))):
+            with Locations((BUZZER_X, BUZZER_CZ)):
+                Circle(r_c)
+            u_h = (cradle_top_z - 0.8) - BUZZER_CZ
+            with Locations((BUZZER_X, BUZZER_CZ + u_h / 2.0)):
+                Rectangle(2.0 * r_c, u_h)
+            Polygon(
+                (BUZZER_X - r_c, cradle_top_z - 0.85),
+                (BUZZER_X + r_c, cradle_top_z - 0.85),
+                (BUZZER_X + r_c + 0.6, cradle_top_z + 0.5),
+                (BUZZER_X - r_c - 0.6, cradle_top_z + 0.5),
+                align=None,
+            )
+            # 2x compliant side grip ribs protruding 0.20 mm inward -> Ø11.84 mm snug interference fit
+            for sign in (-1.0, 1.0):
+                with Locations((BUZZER_X + sign * (r_c + 0.20), BUZZER_CZ + 0.4)):
+                    Circle(0.40, mode=Mode.SUBTRACT)
+        extrude(amount=-(cradle_len + 1.0), mode=Mode.SUBTRACT)
+
+        # 3. Add twin flexible rear axial keeper fingers (1.3 mm thick) with 5.4 mm central wire slot & 0.30 mm preload nubs
+        rear_wall_t = 1.3
+        rear_z_top = BUZZER_CZ + 3.2  # 16.7 mm
+        with BuildSketch(Plane.XY.offset(FLOOR_T)):
+            with Locations((BUZZER_X, cradle_y_back - rear_wall_t / 2.0)):
+                Rectangle(2.0 * cradle_hw, rear_wall_t)
+                Rectangle(5.4, rear_wall_t + 1.0, mode=Mode.SUBTRACT)
+        extrude(amount=rear_z_top - FLOOR_T)
+
+        for sign in (-1.0, 1.0):
+            finger_cx = BUZZER_X + sign * 4.4
+            with BuildSketch(Plane.YZ.offset(finger_cx - 1.0)):
+                Polygon(
+                    (cradle_y_back, rear_z_top - 3.8),
+                    (cradle_y_back + 0.30, rear_z_top - 1.5),
+                    (cradle_y_back, rear_z_top),
+                    align=None,
+                )
+            extrude(amount=2.0)
+
+        # 4. Cut stepped M3 heat-set threaded insert bores into both flanking speaker retainer bosses
+        for bbx in buzzer_boss_xs:
+            add(make_stepped_m3_insert_cutter(bbx, buzzer_boss_y, BUZZER_BOSS_Z_TOP, total_depth=8.0, melt_depth=4.5), mode=Mode.SUBTRACT)
+
+        # 5. Cut exterior Ø11.6 mm bezel recess + 3-slot vertical stadium acoustic grill through rear bulkhead
+        with BuildSketch(Plane.XZ.offset(-(CAGE_DEPTH - 0.45))):
+            with Locations((BUZZER_X, BUZZER_CZ)):
+                Circle(5.8)
+        extrude(amount=-1.5, mode=Mode.SUBTRACT)
+
+        with BuildSketch(Plane.XZ.offset(-(inner_rear_y - 0.5))):
+            for dx, slot_h in ((-2.8, 5.4), (0.0, 7.6), (2.8, 5.4)):
+                with Locations((BUZZER_X + dx, BUZZER_CZ)):
+                    SlotOverall(slot_h, 1.6, rotation=90)
+        extrude(amount=-(WALL_T + 1.5), mode=Mode.SUBTRACT)
+
+        # ----------------------------------------------------------------------
+        # E. SQUARE ALIGNMENT GUIDE RIBS FOR BUCK CONVERTER & DUAL FUSE BLOCKS
         # ----------------------------------------------------------------------
         # 1. TOBSUN Buck Converter rear (+Y) backstop ribs (registers back edge at Y = 88.90 mm so terminals point straight -Y)
         with BuildSketch(Plane.XY.offset(FLOOR_T)):
@@ -299,26 +472,23 @@ def build_pdu() -> Part:
 
         # 2. OONO D-1384 4-Side Endcap Alignment Cradles (1.8 mm proud above Z = 4.5 mm mounting plane)
         inner_left_wall_x = -CAGE_OUTER_W / 2.0 + WALL_T  # -105.0 mm
-        f1_left_gap = (FUSE1_X - OONO_W / 2.0 - OONO_CLEAR) - inner_left_wall_x  # 1.20 mm rib bonded to left wall
+        f1_left_gap = (FUSE1_X - OONO_W / 2.0 - OONO_CLEAR) - inner_left_wall_x
 
         with BuildSketch(Plane.XY.offset(FLOOR_T)):
             for sign_y in (-1.0, 1.0):
                 endcap_cy = FUSE_Y + sign_y * (OONO_BODY_L / 2.0 - OONO_ENDCAP_L / 2.0)
                 y_stop = FUSE_Y + sign_y * (OONO_BODY_L / 2.0 + OONO_CLEAR + 0.9)
 
-                # Left Fuse Block (-X side bonded into left wall; +X side standalone guide)
                 if f1_left_gap > 0.4:
                     with Locations((inner_left_wall_x + f1_left_gap / 2.0, endcap_cy)):
                         Rectangle(f1_left_gap, OONO_ENDCAP_L)
                 with Locations((FUSE1_X + OONO_W / 2.0 + OONO_CLEAR + 0.9, endcap_cy)):
                     Rectangle(1.8, OONO_ENDCAP_L)
 
-                # Right Fuse Block (-X and +X standalone side guides)
                 for sign_x in (-1.0, 1.0):
                     with Locations((FUSE2_X + sign_x * (OONO_W / 2.0 + OONO_CLEAR + 0.9), endcap_cy)):
                         Rectangle(1.8, OONO_ENDCAP_L)
 
-                # Front & Rear (+-Y) endcap stops on both blocks (placed outboard of the central mounting ears)
                 for fx in (FUSE1_X, FUSE2_X):
                     for dx in (-15.0, 15.0):
                         with Locations((fx + dx, y_stop)):
@@ -326,19 +496,23 @@ def build_pdu() -> Part:
         extrude(amount=FUSE_BOSS_H + 1.8)
 
         # ----------------------------------------------------------------------
-        # E. BOTTOM FLOOR VENTILATION SLOTS & FLUSH ZIP-TIE ANCHOR BRIDGES
+        # F. BOTTOM FLOOR VENTILATION SLOTS & FLUSH ZIP-TIE ANCHOR BRIDGES
         # ----------------------------------------------------------------------
-        # 1. Ventilation slots under TOBSUN Buck Converter & both OONO D-1384 Fuse Blocks
+        # 1. Ventilation slots under TOBSUN Buck Converter, Dual OONO Fuse Blocks, & ZFC39 Fan Controller
         with BuildSketch(Plane.XY):
             # Under TOBSUN potted body
             for vy in (BUCK_CENTER_Y - 11.0, BUCK_CENTER_Y + 2.0, BUCK_CENTER_Y + 15.0):
                 with Locations((BUCK_X, vy)):
                     SlotOverall(22.0, 5.5, rotation=0)
-            # Under central raised channel of Left & Right OONO Fuse Blocks (clear of front/rear endcaps)
+            # Under central raised channel of Left & Right OONO Fuse Blocks
             for fx in (FUSE1_X, FUSE2_X):
                 for vy in (FUSE_Y - 20.0, FUSE_Y, FUSE_Y + 20.0):
                     with Locations((fx, vy)):
                         SlotOverall(24.0, 5.5, rotation=0)
+            # Under ZFC39 Fan Controller PCB center
+            for vy in (ZFC_Y - 11.0, ZFC_Y, ZFC_Y + 11.0):
+                with Locations((ZFC_X, vy)):
+                    SlotOverall(22.0, 5.0, rotation=0)
         extrude(amount=FLOOR_T, mode=Mode.SUBTRACT)
 
         # 2. Flush Zip-Tie Anchor Bridges for Organized Cable Management
@@ -356,10 +530,10 @@ def build_pdu() -> Part:
         ]
 
         ziptie_anchors = [
-            # A. Front 12V Input (XT60 + Master Switch -> Left 12V Fuse Block DC INPUT)
-            (-86.0, 24.0, 0),    # 12V+ / 0V feed into Fuse Block 1 DC INPUT (left pair)
-            (-68.0, 24.0, 0),    # 12V+ / 0V feed into Fuse Block 1 DC INPUT (right pair)
-            (-45.0, 20.0, 90),   # Cross-tie between XT60 (-70) and Master Switch (-23)
+            # A. Front 12V Input (XT60E-M + Master Switch -> Left 12V Fuse Block DC INPUT)
+            (-88.0, 24.0, 0),    # 12V+ / 0V feed into Fuse Block 1 DC INPUT (left pair)
+            (-72.0, 24.0, 0),    # 12V+ / 0V feed into Fuse Block 1 DC INPUT (right pair)
+            (-57.0, 20.0, 90),   # Cross-tie between XT60E-M (-75) and Master Switch (-42)
 
             # B. 12V Feed from Fuse Block 1 (V1/V-) -> TOBSUN Buck Converter (IN+/IN-)
             (-44.0, 52.0, 0),    # Corridor guide forward from Fuse Block 1 V1/V-
@@ -371,10 +545,11 @@ def build_pdu() -> Part:
             (50.0, 26.0, 0),     # 5V+ / 5V- feed into Fuse Block 2 DC INPUT (left)
             (66.0, 26.0, 0),     # 5V+ / 5V- feed into Fuse Block 2 DC INPUT (right)
 
-            # D. Left 12V Fuse Block Right-Side Output Corridor (X = -44.0) -> Shifted Left Rear Slots
+            # D. Left 12V Fuse Block Right-Side Corridor & ZFC39 -12V+ / Fan / NTC Harness
             (-44.0, 96.0, 0),
             (-44.0, 118.0, 0),
             (-44.0, 136.0, 0),
+            (-10.0, 156.0, 0),   # Strain-relief anchor behind ZFC39 FAN1..3 & dangling NTC probe -> Rear Slot 3
             (rear_left_xs[0], 156.0, 0),
             (rear_left_xs[1], 156.0, 0),
             (rear_left_xs[2], 156.0, 0),
@@ -412,7 +587,7 @@ def build_pdu() -> Part:
         extrude(amount=1.5, mode=Mode.SUBTRACT)
 
         # ----------------------------------------------------------------------
-        # F. SIDE-WALL AIRFLOW WINDOWS (Support-Free Stadium Slots, Left & Right Walls Only)
+        # G. SIDE-WALL AIRFLOW WINDOWS (Support-Free Stadium Slots, Left & Right Walls Only)
         # ----------------------------------------------------------------------
         for wall_x in (-CAGE_OUTER_W / 2.0 + WALL_T / 2.0, CAGE_OUTER_W / 2.0 - WALL_T / 2.0):
             with BuildSketch(Plane.YZ.offset(wall_x)):
@@ -422,22 +597,54 @@ def build_pdu() -> Part:
             extrude(amount=WALL_T, both=True, mode=Mode.SUBTRACT)
 
         # ----------------------------------------------------------------------
-        # G. REAR BULKHEAD PASS-THROUGHS & STRAIN-RELIEF LOOPS (Y in [167, 170])
+        # H. REAR BULKHEAD PASS-THROUGHS & STRAIN-RELIEF LOOPS (Y in [167, 170])
         # ----------------------------------------------------------------------
-        # Shifted right (+X) to align with the right-hand output corridors of Fuse Block 1 & Fuse Block 2
         rear_port_xs = rear_left_xs + rear_right_xs
 
         with BuildSketch(Plane.XZ.offset(-CAGE_DEPTH)):
             for px in rear_port_xs:
-                # Top U-channel cable exit slot (8.0 mm wide, from Z = 14.0 to Z = 28.0)
                 with Locations((px, 21.5)):
                     SlotOverall(15.0, 8.0, rotation=90)
-                # Paired zip-tie strain-relief slots on either side of the cable exit (Z = 10.0)
                 with Locations((px - 5.8, 10.0), (px + 5.8, 10.0)):
                     Rectangle(2.4, 5.0)
         extrude(amount=WALL_T + 1.0, mode=Mode.SUBTRACT)
 
     return pdu.part
+
+
+# ==============================================================================
+# 4. COMPANION M3 BOLT-DOWN SPEAKER RETAINER CLAMP (FOR OPEN-TOP TRAY)
+# ==============================================================================
+
+def build_buzzer_clamp() -> Part:
+    """Optional M3 bolt-on retainer strap that locks the Ø12.0 mm speaker into its cradle via the 2x M3 heat-set inserts."""
+    clamp_w = BUZZER_BOSS_PITCH + BUZZER_BOSS_OD  # 30.8 mm
+    clamp_d = 8.4                                  # Along Y
+    boss_z = BUZZER_BOSS_Z_TOP                     # 18.0 mm
+    top_z = BUZZER_CZ + BUZZER_DIA / 2.0 + 2.6     # 22.1 mm (2.6 mm arch thickness above Ø12.0 speaker top)
+
+    with BuildPart() as clamp:
+        with BuildSketch(Plane.XY.offset(boss_z)):
+            RectangleRounded(clamp_w, clamp_d, 3.2)
+        extrude(amount=top_z - boss_z)
+
+        # Carve snug concave R=6.05 mm saddle underneath to kiss top of Ø12.0 mm speaker
+        with BuildSketch(Plane.XZ.offset(clamp_d)):
+            with Locations((0.0, BUZZER_CZ - boss_z + boss_z)):
+                Circle(BUZZER_DIA / 2.0 + 0.05)
+        extrude(amount=2.0 * clamp_d, mode=Mode.SUBTRACT)
+
+        # Cut 2x Ø3.4 mm M3 clearance holes at +-11.0 mm
+        with BuildSketch(Plane.XY.offset(boss_z - 0.5)):
+            for sx in (-BUZZER_BOSS_PITCH / 2.0, BUZZER_BOSS_PITCH / 2.0):
+                with Locations((sx, 0.0)):
+                    Circle(1.7)
+        extrude(amount=10.0, mode=Mode.SUBTRACT)
+
+    # Rotate 90 deg around X so its flat front/back face sits directly on Z = 0 build plate with zero bridges/supports!
+    placed = Rot(90, 0, 0) * Pos(0.0, 0.0, -boss_z) * clamp.part
+    bb = placed.bounding_box()
+    return Pos(0.0, -bb.min.Y, -bb.min.Z) * placed
 
 
 def export_bambu_3mf(shape: Part, out_path: str) -> None:
@@ -495,8 +702,8 @@ def export_bambu_3mf(shape: Part, out_path: str) -> None:
  <metadata name="Application">BambuStudio-02.08.02.61</metadata>
  <metadata name="BambuStudio:3mfVersion">1</metadata>
  <metadata name="CreationDate">2026-11-29</metadata>
- <metadata name="ModificationDate">2026-12-02</metadata>
- <metadata name="Title">10-Inch 1U Rack DC PDU v4 (Dual OONO D-1384)</metadata>
+ <metadata name="ModificationDate">2026-12-18</metadata>
+ <metadata name="Title">10-Inch 1U Rack DC PDU v5 (Dual OONO + ZFC39)</metadata>
  <resources>
   <object id="2" p:UUID="00000001-61cb-4c03-9d28-80fed5dfa1dc" type="model">
    <components>
@@ -604,8 +811,12 @@ def export_bambu_3mf(shape: Part, out_path: str) -> None:
 
 if __name__ == "__main__":
     part = build_pdu()
+    clamp = build_buzzer_clamp()
     bb = part.bounding_box()
-    print(f"PDU v4 (Dual OONO D-1384) Model Built Successfully!")
+    part_valid = part.is_valid() if callable(part.is_valid) else part.is_valid
+    clamp_valid = clamp.is_valid() if callable(clamp.is_valid) else clamp.is_valid
+    print(f"PDU v5 (Dual OONO D-1384 + ZFC39 Fan Controller) Model Built Successfully!")
+    print(f"Valid Solid:      {part_valid} (Clamp Valid: {clamp_valid})")
     print(f"Bounding Box Min: ({bb.min.X:.2f}, {bb.min.Y:.2f}, {bb.min.Z:.2f}) mm")
     print(f"Bounding Box Max: ({bb.max.X:.2f}, {bb.max.Y:.2f}, {bb.max.Z:.2f}) mm")
     print(f"Overall Size:     {bb.size.X:.2f} W x {bb.size.Y:.2f} D x {bb.size.Z:.2f} H mm")
@@ -615,6 +826,9 @@ if __name__ == "__main__":
     export_stl(part, "pdu_10inch_1u.stl")
     export_bambu_3mf(part, "pdu_10inch_1u.3mf")
     export_bambu_3mf(part, "pdu_10inch_1u_x1c.3mf")
+
+    export_step(clamp, "pdu_buzzer_clamp.step")
+    export_stl(clamp, "pdu_buzzer_clamp.stl")
 
     # Export isometric SVG preview
     try:
@@ -642,4 +856,4 @@ if __name__ == "__main__":
     except Exception as exc:
         print(f"OCP CAD Viewer not active ({exc}); start it with: .venv/bin/python -m ocp_viewer")
 
-    print("Exported pdu_10inch_1u.step, pdu_10inch_1u.stl, pdu_10inch_1u.3mf, and pdu_10inch_1u_x1c.3mf")
+    print("Exported pdu_10inch_1u.{step,stl,3mf}, pdu_10inch_1u_x1c.3mf, and pdu_buzzer_clamp.{step,stl}")
